@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RAG Assistant</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Roboto', sans-serif;
+      background: url('https://c.tenor.com/NPDPuvHhLm4AAAAC/stars-galaxy.gif') center/cover fixed;
+      color: white;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 70px 20px 20px;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: -1;
+    }
+
+    .nav-btn-left, .nav-btn-right {
+      position: fixed;
+      top: 20px;
+      padding: 10px 20px;
+      font-weight: bold;
+      font-size: 0.95em;
+      border-radius: 30px;
+      background: #ff80bf;
+      color: white;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      z-index: 1000;
+    }
+
+    .nav-btn-left {
+      left: 20px;
+    }
+
+    .nav-btn-right {
+      right: 20px;
+    }
+
+    .chat-box {
+      width: 100%;
+      max-width: 600px;
+      height: 80vh;
+      background: rgba(255,255,255,0.08);
+      border-radius: 15px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 0 15px #80dfff;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 1.1em;
+      padding: 12px 16px;
+      background: rgba(0, 0, 0, 0.4);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      color: #80ffbf;
+    }
+
+    .chat-content {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bubble {
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.95em;
+      line-height: 1.5;
+      max-width: 80%;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .user-msg {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #80ffbf, #4df6a5);
+      color: #000;
+      border-bottom-right-radius: 0;
+    }
+
+    .bot-msg {
+      align-self: flex-start;
+      background: linear-gradient(135deg, #ff80bf, #ffb3d9);
+      color: #fff;
+      border-bottom-left-radius: 0;
+    }
+
+    .chat-input {
+      display: flex;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.4);
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 10px 15px;
+      border-radius: 12px;
+      border: none;
+      outline: none;
+      font-size: 1em;
+      background: rgba(255,255,255,0.1);
+      color: white;
+    }
+
+    .chat-input button {
+      margin-left: 8px;
+      background: #80dfff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: bold;
+      color: black;
+      cursor: pointer;
+    }
+
+    .chat-input button:hover {
+      background: #4dc3ff;
+    }
+
+    ::placeholder {
+      color: #ccc;
+    }
+
+    @media (max-width: 480px) {
+      .chat-box {
+        height: 85vh;
+      }
+
+      .nav-btn-left, .nav-btn-right {
+        padding: 8px 14px;
+        font-size: 0.8em;
+      }
+
+      .nav-btn-left {
+        left: 10px;
+      }
+
+      .nav-btn-right {
+        right: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen-Fixed Buttons -->
+  <a href="index.html" class="nav-btn-left">🏠 Back</a>
+  <a href="profile.html" class="nav-btn-right">👤 Profile</a>
+
+  <!-- Chat Assistant -->
+  <div class="chat-box">
+    <div class="chat-header">RAG Assistant</div>
+
+    <div class="chat-content" id="chat-box">
+      <!-- Chat bubbles appear here -->
+    </div>
+
+    <div class="chat-input">
+      <input type="text" id="question" placeholder="Type your question..." />
+      <button onclick="askRAG()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBox = document.getElementById("chat-box");
+
+    function addBubble(text, sender) {
+      const msg = document.createElement("div");
+      msg.className = `bubble ${sender}-msg`;
+      msg.textContent = text;
+      chatBox.appendChild(msg);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function askRAG() {
+      const input = document.getElementById("question");
+      const question = input.value.trim();
+      if (!question) return;
+
+      addBubble(question, "user");
+      input.value = "";
+      addBubble("🤖 Thinking...", "bot");
+
+      try {
+        const res = await fetch("http://localhost:5000/rag", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question })
+        });
+        const data = await res.json();
+        chatBox.lastChild.remove(); // remove "thinking"
+        addBubble(data.answer, "bot");
+      } catch (e) {
+        chatBox.lastChild.remove();
+        addBubble("⚠️ Error: Cannot reach server.", "bot");
+      }
+    }
+
+    document.getElementById("question").addEventListener("keydown", e => {
+      if (e.key === "Enter") askRAG();
+    });
+  </script>
+
+</body>
+</html>

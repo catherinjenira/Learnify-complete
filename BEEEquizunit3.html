@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Electrical Machines Quiz | Study Universe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body,html{font-family:'Roboto',sans-serif;color:#fff;height:100%;background:url('https://c.tenor.com/NPDPuvHhLm4AAAAC/stars-galaxy.gif') no-repeat center/cover fixed;overflow-x:hidden}
+    body::before{content:"";position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:-1}
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+    }
+    .nav-btn {
+      background: #ff80bf;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff80bf;
+    }
+    .nav-btn:hover {
+      background: #ff4da6;
+    }
+    h1{text-align:center;font-family:'Orbitron',sans-serif;font-size:2.5em;background:linear-gradient(45deg,#ff80bf,#80dfff,#80ffbf);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin:20px 0}
+    .container{width:95%;max-width:1200px;margin:0 auto 60px;background:rgba(255,255,255,.1);padding:40px;border-radius:20px;backdrop-filter:blur(12px)}
+    .topic-selector{display:flex;justify-content:center;gap:15px;margin-bottom:25px;flex-wrap:wrap}
+    .topic-selector button,button.submit-btn{background:#80dfff;border:none;color:#000;padding:12px 28px;border-radius:25px;font-weight:bold;cursor:pointer;text-transform:uppercase;transition:transform .2s}
+    .topic-selector button:hover,button.submit-btn:hover{background:#4dc3ff;transform:scale(1.05)}
+    .topic-selector button.active{background:#ff80bf;color:#fff}
+    .question{margin-bottom:22px;font-size:1.1em}
+    .question p{margin-bottom:8px}
+    input[type="text"]{width:100%;max-width:400px;padding:8px 10px;border-radius:6px;border:none;background:#ffffff25;color:#fff;font-size:1em}
+    input[type="radio"]{margin-right:6px}
+    #result{font-size:1.6em;text-align:center;margin-top:30px;color:#80ffbf;font-family:'Orbitron',sans-serif}
+    .hidden{display:none}
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.9);
+    }
+    .modal-content {
+      position: relative;
+      margin: 5% auto;
+      width: 90%;
+      max-width: 500px;
+      background: #fff0f6;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      color: #333;
+      animation: bounceIn 0.6s ease;
+    }
+    .modal-content h2 {
+      margin-bottom: 10px;
+      color: #ff4da6;
+      font-size: 2em;
+    }
+    .modal-content p {
+      font-size: 1.2em;
+    }
+    .modal-content img {
+      width: 150px;
+      margin-top: 20px;
+      border-radius: 20px;
+    }
+    .download-btn {
+      display: none;
+      margin-top: 20px;
+      background: #80dfff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .download-btn:hover {
+      background: #4dc3ff;
+    }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #333;
+      font-size: 30px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="electrical.html" class="nav-btn">🔙 Study Materials</a>
+    <a href="profile.html" class="nav-btn">👤 Profile</a>
+  </header>
+  <h1>Electrical Machines Quiz</h1>
+  <div class="container">
+    <div class="topic-selector">
+      <button data-topic="threephase">3-Phase Induction Motor</button>
+      <button data-topic="singlephase">Single Phase Motor</button>
+    </div>
+    <form id="quizForm" class="hidden"></form>
+    <button class="submit-btn hidden" id="submitBtn" type="button">Submit Answers</button>
+    <div id="result"></div>
+  </div>
+  <div id="resultModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+      <img id="badgeImage" src="" style="display:none;">
+      <button id="downloadBadge" class="download-btn">Download Badge</button>
+      <p id="extraMessage" style="margin-top:20px; font-size:1.2em;"></p>
+    </div>
+  </div>
+<script>
+const quizzes = {
+  threephase: [
+    {type:'mcq', q:'What is the working principle of a three-phase induction motor?', options:['Self-induction','Mutual induction','Static induction','Permanent magnet rotation'], ans:1},
+    {type:'mcq', q:'The rotating magnetic field in a 3-phase motor is produced by:', options:['Single-phase supply','Three-phase current out of phase by 120°','Commutator action','Brushes'], ans:1},
+    {type:'mcq', q:'What is the frequency of rotor current at standstill?', options:['Zero','Same as supply frequency','Half of supply frequency','Depends on load'], ans:1},
+    {type:'mcq', q:'Slip in an induction motor is defined as:', options:['Rotor speed / Synchronous speed','(Ns – Nr)/Ns × 100','Rotor voltage / Stator voltage','Supply frequency / Rotor frequency'], ans:1},
+    {type:'mcq', q:'Rotor of squirrel cage induction motor is made of:', options:['Laminated core with slip rings','Wound coils with brushes','Conductive bars short-circuited by end rings','Permanent magnets'], ans:2},
+    {type:'mcq', q:'At synchronous speed, the torque produced is:', options:['Maximum','Zero','Infinite','Depends on supply'], ans:1},
+    {type:'mcq', q:'Which loss is dominant in an induction motor?', options:['Frictional loss','Hysteresis loss','Copper loss','Dielectric loss'], ans:2},
+    {type:'mcq', q:'To reverse the direction of rotation:', options:['Change stator winding','Interchange any two supply phases','Use inverter','Reverse rotor'], ans:1}
+  ],
+  singlephase: [
+    {type:'mcq', q:'Single-phase motors are not self-starting because:', options:['Rotor is heavy','Single-phase supply produces no rotating magnetic field','Voltage is low','Rotor resistance is high'], ans:1},
+    {type:'mcq', q:'Which motor is commonly used in household fans?', options:['Synchronous motor','Capacitor start motor','Shaded pole motor','Series motor'], ans:2},
+    {type:'mcq', q:'In a capacitor start motor, the capacitor is used for:', options:['Speed control','Torque reduction','Starting torque improvement','Cooling'], ans:2},
+    {type:'mcq', q:'Which motor has highest starting torque?', options:['Shaded pole','Split-phase','Capacitor start','Universal'], ans:2},
+    {type:'mcq', q:'Universal motors run on:', options:['DC only','AC only','AC or DC','Not electrical supply'], ans:2},
+    {type:'mcq', q:'Main winding in split-phase motor is made of:', options:['Thin wire, more turns','Thick wire, less turns','No wire','Coaxial cable'], ans:1},
+    {type:'mcq', q:'Shaded pole motor is used in:', options:['Refrigerators','Elevators','Power tools','Water pumps'], ans:0},
+    {type:'mcq', q:'The function of centrifugal switch is to:', options:['Control voltage','Disconnect starting winding','Increase resistance','Stop rotor'], ans:1}
+  ]
+};
+const formEl = document.getElementById('quizForm');
+const submitBtn = document.getElementById('submitBtn');
+const modal = document.getElementById('resultModal');
+const titleEl = document.getElementById('resultTitle');
+const textEl = document.getElementById('resultText');
+const badgeEl = document.getElementById('badgeImage');
+const downloadBtn = document.getElementById('downloadBadge');
+const extraEl = document.getElementById('extraMessage');
+let currentTopic = null;
+document.querySelectorAll('.topic-selector button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.topic-selector button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTopic = btn.dataset.topic;
+    buildQuiz(currentTopic);
+  });
+});
+function buildQuiz(topic){
+  const qa = quizzes[topic];
+  formEl.innerHTML = '';
+  qa.forEach((item,i)=>{
+    const div = document.createElement('div');
+    div.className = 'question';
+    div.innerHTML = `<p><strong>Q${i+1}:</strong> ${item.q}</p>` + item.options.map((opt,idx)=>`<label><input type="radio" name="q${i}" value="${idx}"> ${opt}</label><br>`).join('');
+    formEl.appendChild(div);
+  });
+  formEl.classList.remove('hidden');
+  submitBtn.classList.remove('hidden');
+}
+submitBtn.addEventListener('click',()=>{
+  const qa = quizzes[currentTopic];
+  let score = 0;
+  qa.forEach((item,i)=>{
+    const val = formEl.querySelector(`input[name="q${i}"]:checked`)?.value;
+    if(val!==undefined && parseInt(val)===item.ans) score++;
+  });
+  if(score === qa.length){
+    titleEl.innerHTML = "🎉 Congrats! 🎉";
+    textEl.innerHTML = `You scored ${score}/${qa.length}! Perfect Score 🏆`;
+    badgeEl.src = 'https://m.media-amazon.com/images/I/41rPLLyjDmL.UF1000,1000_QL80.jpg';
+    badgeEl.style.display = 'block';
+    downloadBtn.style.display = 'inline-block';
+    extraEl.innerHTML = "You're an Electrical Machines wizard! ⚡ Great job!";
+  } else if(score >= Math.ceil(qa.length * 0.7)){
+    titleEl.innerHTML = "👏 Great Job!";
+    textEl.innerHTML = `You scored ${score}/${qa.length} 😊`;
+    badgeEl.style.display = 'none';
+    downloadBtn.style.display = 'none';
+    extraEl.innerHTML = "Almost perfect! Review and try again!";
+  } else {
+    titleEl.innerHTML = "💡 Keep Practicing!";
+    textEl.innerHTML = `You scored ${score}/${qa.length} 🙃`;
+    badgeEl.style.display = 'none';
+    downloadBtn.style.display = 'none';
+    extraEl.innerHTML = "Don't give up! Try again soon!";
+  }
+  modal.style.display = 'block';
+});
+function closeModal() {
+  modal.style.display = 'none';
+}
+downloadBtn.addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.href = badgeEl.src;
+  link.download = 'machines_badge.png';
+  link.click();
+});
+</script>
+</body>
+</html>

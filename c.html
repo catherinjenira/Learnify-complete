@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C Programming | Learnify</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    html, body { height:100%; font-family: 'Fredoka One', 'Poppins', cursive; overflow-x: hidden; }
+
+    body {
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #f6d365, #fda085, #ff9a9e, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1);
+      background-size: 3000% 3000%;
+      animation: rainbow 10s ease infinite;
+      position: relative;
+    }
+
+    @keyframes rainbow {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* Floating particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255,255,255,0.7);
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.9);
+      padding: 8px 15px;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .profile:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .profile img {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .profile span {
+      font-size: 0.9em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 600;
+    }
+
+    .home-btn {
+      background: linear-gradient(45deg, #FF9800, #FFC107);
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255,152,0,0.4);
+    }
+
+    .home-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(255,152,0,0.6);
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 4em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2, #42e695, #3bb2b8, #f6d365, #fda085);
+      background-clip: text;
+      -webkit-text-fill-color: rgb(244, 167, 14);
+      text-shadow: 3px 3px 10px rgb(56, 14, 244);
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      animation: titleGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      0% { text-shadow: 0 0 5px rgba(255,111,216,0.5), 0 0 10px rgba(56,19,194,0.5); }
+      100% { text-shadow: 0 0 15px rgba(255,111,216,0.8), 0 0 25px rgba(56,19,194,0.8); }
+    }
+
+    header p {
+      font-size: 1.3em;
+      color: #fff;
+      margin-top: 5px;
+      text-shadow: 1px 1px 3px rgb(255, 135, 6);
+    }
+
+    .content-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Unit and Topic Styling */
+    .unit {
+      background: rgba(255,255,255,0.95);
+      border-radius: 25px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .unit:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .unit-header, .topic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+
+    .unit h2, .topic h3 {
+      font-size: 1.6em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+
+    .topic h3 {
+      font-size: 1.3em;
+    }
+
+    .arrow {
+      font-size: 1.5em;
+      color: #3813C2;
+      transition: transform 0.3s ease;
+    }
+
+    .unit-content, .topic-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .unit-content.active, .topic-content.active {
+      max-height: 5000px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      margin: 15px 0;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .options a {
+      text-decoration: none;
+    }
+
+    .options button, .material-btn {
+      margin: 0;
+      background: linear-gradient(45deg, #42e695, #3bb2b8);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(66, 230, 149, 0.4);
+      border: 2px solid rgba(255,255,255,0.3);
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .options button:hover, .material-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(66, 230, 149, 0.6);
+    }
+
+    /* AI Button */
+    .ai-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(45deg, #FF9800, #FFC107);
+      border: none;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(255,152,0,0.5);
+      animation: float 3s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1em;
+      z-index: 100;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255,255,255,0.3);
+      text-decoration: none;
+    }
+
+    .ai-button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(255,152,0,0.7);
+    }
+
+    .ai-button i {
+      font-size: 1.3em;
+    }
+
+    @keyframes float {
+      0%,100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+
+    /* Confetti effect */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: #f00;
+      opacity: 0;
+      z-index: 1000;
+      animation: confettiFall 5s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2em;
+      }
+      
+      .content-container {
+        padding: 10px;
+      }
+      
+      .unit {
+        padding: 15px;
+      }
+      
+      .unit h2 {
+        font-size: 1.3em;
+      }
+      
+      .topic h3 {
+        font-size: 1.1em;
+      }
+      
+      iframe {
+        height: 250px;
+      }
+      
+      .options button, .material-btn {
+        padding: 8px 15px;
+        font-size: 0.9em;
+      }
+      
+      .ai-button {
+        padding: 12px 20px;
+        font-size: 1em;
+        right: 20px;
+        bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="top-bar">
+    <a href="home.html" class="home-btn">🏠 Home</a>
+    <div class="profile" id="profile">
+      <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Profile" />
+      <span>👋 Hi Coder!</span>
+    </div>
+  </div>
+
+  <header>
+    <h1>C Programming 💻</h1>
+    <p>Master the fundamentals of programming with interactive learning</p>
+  </header>
+
+  <div class="content-container" id="units-container">
+    <!-- Content will be generated by JavaScript -->
+  </div>
+
+  <!-- AI Button -->
+  <a href="chatbot.html" class="ai-button">
+    <i class="fas fa-robot"></i> AI Assistant
+  </a>
+
+  <script>
+    // Convert YouTube links to embed form
+    function convertToEmbedURL(url) {
+      const m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/);
+      return m ? `https://www.youtube.com/embed/${m[1]}` : url;
+    }
+
+    // Create floating particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random size between 5px and 15px
+        const size = Math.random() * 10 + 5;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // Random position
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        
+        // Random animation duration between 10s and 20s
+        const duration = Math.random() * 10 + 10;
+        particle.style.animationDuration = `${duration}s`;
+        
+        // Random delay
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        
+        // Random color
+        const colors = ['#FF6FD8', '#3813C2', '#42e695', '#f6d365', '#fda085', '#a1c4fd'];
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+    
+    // Create confetti effect
+    function createConfetti() {
+      const colors = ['#FF6FD8', '#3813C2', '#42e695', '#f6d365', '#fda085', '#a1c4fd'];
+      
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        
+        // Random position
+        confetti.style.left = `${Math.random() * 100}%`;
+        
+        // Random size between 5px and 15px
+        const size = Math.random() * 10 + 5;
+        confetti.style.width = `${size}px`;
+        confetti.style.height = `${size}px`;
+        
+        // Random shape
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        
+        // Random color
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        // Random animation duration between 3s and 6s
+        const duration = Math.random() * 3 + 3;
+        confetti.style.animationDuration = `${duration}s`;
+        
+        // Random delay
+        confetti.style.animationDelay = `${Math.random() * 2}s`;
+        
+        document.body.appendChild(confetti);
+        
+        // Remove confetti after animation
+        setTimeout(() => {
+          confetti.remove();
+        }, duration * 1000);
+      }
+    }
+
+    // C Programming data
+    const data = [
+      {
+        unit: "Unit 1: Fundamentals of Computing",
+        topics: [
+          { title: "Tower of Hanoi", videos: ["https://youtu.be/rf6uf3jNjbo"] },
+          { title: "Insert a cord in a list", videos: ["https://youtu.be/75ufMbIPcmg"] },
+          { title: "Finding minimum value in a list", videos: ["https://youtu.be/5Y1rxCMY_jU"] }
+        ],
+        material: "https://example.com/hanoi.pdf",
+        quiz: "quiz.html"
+      },
+      {
+        unit: "Unit 2: Introduction of Programming",
+        topics: [
+          { title: "Operators", videos: ["https://youtu.be/f62bfDxNSB4"] },
+          { title: "Conditional Statements", videos: ["https://youtu.be/oYuRtXcwXqw?si=vvV8L5Oc7j-S4KSL"] },
+          { title: "Loops", videos: ["https://youtu.be/BpeIfof3VBk?si=A3FrYVWCNYQiczdh"] }
+        ],
+        material: "https://example.com/conditionals.pdf",
+        quiz: "quiz.html"
+      },
+      {
+        unit: "Unit 3: Arrays and Strings",
+        topics: [
+          { title: "Sorting", videos: ["https://youtu.be/m8QrJ8LDIHE"] },
+          { title: "Searching", videos: ["https://youtu.be/k4xVQhMERuQ"] },
+          { title: "Array", videos: ["https://youtu.be/XAmqWPCG8ew"] }
+        ],
+        material: "https://example.com/array.pdf",
+        quiz: "quiz.html"
+      },
+      {
+        unit: "Unit 4: Functions and Pointers",
+        topics: [
+          { title: "Call by value", videos: ["https://youtu.be/HEiPxjVR8CU"] },
+          { title: "Call by reference", videos: ["https://youtu.be/HEiPxjVR8CU"] },
+          { title: "Functions", videos: ["https://youtu.be/3lqgdqoY83o"] }
+        ],
+        material: "https://example.com/functions.pdf",
+        quiz: "quiz.html"
+      },
+      {
+        unit: "Unit 5: Structures, Union and Files",
+        topics: [
+          { title: "Structures", videos: ["https://youtu.be/zmRxC7gYw-g"] },
+          { title: "Random Access File", videos: ["https://youtu.be/EHEBcZOzpUU"] },
+          { title: "Dynamic Memory Allocation", videos: ["https://youtu.be/-gGYuQuHISs"] }
+        ],
+        material: "https://example.com/structures.pdf",
+        quiz: "quiz.html"
+      }
+    ];
+
+    const container = document.getElementById("units-container");
+
+    data.forEach(u => {
+      const unitDiv = document.createElement("div");
+      unitDiv.className = "unit";
+      unitDiv.innerHTML = `
+        <div class="unit-header">
+          <h2>${u.unit}</h2>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="unit-content">
+          ${u.topics.map(t => `
+            <div class="topic">
+              <div class="topic-header">
+                <h3>${t.title}</h3>
+                <span class="arrow">&#9660;</span>
+              </div>
+              <div class="topic-content">
+                ${t.videos.map(v => `<iframe src="${convertToEmbedURL(v)}" allowfullscreen></iframe>`).join('')}
+              </div>
+            </div>
+          `).join('')}
+
+          <div class="topic">
+            <div class="topic-header">
+              <h3>Study Material</h3>
+              <span class="arrow">&#9660;</span>
+            </div>
+            <div class="topic-content">
+              <div class="options">
+                <a href="${u.material}" target="_blank"><button>PDF</button></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic">
+            <div class="topic-header">
+              <h3>Quiz</h3>
+              <span class="arrow">&#9660;</span>
+            </div>
+            <div class="topic-content">
+              <div class="options">
+                <a href="${u.quiz}"><button>Take Quiz</button></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      container.appendChild(unitDiv);
+    });
+
+    // Unit and Topic collapse functionality
+    document.addEventListener("click", e => {
+      const uHead = e.target.closest('.unit-header');
+      const tHead = e.target.closest('.topic-header');
+      
+      if (uHead && !tHead) {
+        const content = uHead.nextElementSibling;
+        const arrow = uHead.querySelector('.arrow');
+        content.classList.toggle('active');
+        arrow.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+      } else if (tHead) {
+        e.stopPropagation(); // Prevent unit header from triggering
+        const content = tHead.nextElementSibling;
+        const arrow = tHead.querySelector('.arrow');
+        content.classList.toggle('active');
+        arrow.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+      }
+    });
+
+    // Profile click effect
+    document.getElementById('profile').addEventListener('click', () => {
+      createConfetti();
+    });
+
+    // Initialize the page
+    window.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      
+      // Open first unit by default
+      document.querySelector('.unit-header').click();
+    });
+  </script>
+</body>
+</html>

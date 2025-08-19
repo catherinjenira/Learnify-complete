@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python | Learnify</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    html, body { height:100%; font-family: 'Fredoka One', 'Poppins', cursive; overflow-x: hidden; }
+
+    body {
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #f6d365, #fda085, #ff9a9e, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1);
+      background-size: 3000% 3000%;
+      animation: rainbow 10s ease infinite;
+      position: relative;
+    }
+
+    @keyframes rainbow {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* Floating particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255,255,255,0.7);
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.9);
+      padding: 8px 15px;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .profile:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .profile img {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .profile span {
+      font-size: 0.9em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      background-clip: text;
+      background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 600;
+    }
+
+    .home-btn {
+      background: linear-gradient(45deg, #FF9800, #FFC107);
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255,152,0,0.4);
+    }
+
+    .home-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(255,152,0,0.6);
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 4em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2, #42e695, #3bb2b8, #f6d365, #fda085);
+      background-clip: text;
+      -webkit-text-fill-color: rgb(244, 167, 14);
+      text-shadow: 3px 3px 10px rgb(56, 14, 244);
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      animation: titleGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      0% { text-shadow: 0 0 5px rgba(255,111,216,0.5), 0 0 10px rgba(56,19,194,0.5); }
+      100% { text-shadow: 0 0 15px rgba(255,111,216,0.8), 0 0 25px rgba(56,19,194,0.8); }
+    }
+
+    header p {
+      font-size: 1.3em;
+      color: #fff;
+      margin-top: 5px;
+      text-shadow: 1px 1px 3px rgb(255, 135, 6);
+    }
+
+    .content-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Unit and Topic Styling */
+    .unit {
+      background: rgba(255,255,255,0.95);
+      border-radius: 25px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .unit:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .unit-header, .topic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+
+    .unit h2, .topic h3 {
+      font-size: 1.6em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+
+    .topic h3 {
+      font-size: 1.3em;
+    }
+
+    .arrow {
+      font-size: 1.5em;
+      color: #3813C2;
+      transition: transform 0.3s ease;
+    }
+
+    .unit-content, .topic-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .unit-content.active, .topic-content.active {
+      max-height: 5000px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 400px;
+      border: none;
+      margin: 15px 0;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .options a {
+      text-decoration: none;
+    }
+
+    .options button {
+      margin: 0;
+      background: linear-gradient(45deg, #42e695, #3bb2b8);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(66, 230, 149, 0.4);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .options button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(66, 230, 149, 0.6);
+    }
+
+    /* AI Button */
+    .ai-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(45deg, #FF9800, #FFC107);
+      border: none;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(255,152,0,0.5);
+      animation: float 3s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1em;
+      z-index: 100;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255,255,255,0.3);
+      text-decoration: none;
+    }
+
+    .ai-button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(255,152,0,0.7);
+    }
+
+    .ai-button i {
+      font-size: 1.3em;
+    }
+
+    @keyframes float {
+      0%,100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+
+    /* Confetti effect */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: #f00;
+      opacity: 0;
+      z-index: 1000;
+      animation: confettiFall 5s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2em;
+      }
+      
+      .content-container {
+        padding: 10px;
+      }
+      
+      .unit {
+        padding: 15px;
+      }
+      
+      .unit h2 {
+        font-size: 1.3em;
+      }
+      
+      .topic h3 {
+        font-size: 1.1em;
+      }
+      
+      iframe {
+        height: 250px;
+      }
+      
+      .options button {
+        padding: 8px 15px;
+        font-size: 0.9em;
+      }
+      
+      .ai-button {
+        padding: 12px 20px;
+        font-size: 1em;
+        right: 20px;
+        bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="top-bar">
+    <a href="home.html" class="home-btn">🏠 Home</a>
+    <div class="profile" id="profile">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile" />
+      <span>👋 Hi Learner!</span>
+    </div>
+  </div>
+
+  <header>
+    <h1>Python 🔬</h1>
+    <p>Code smart solutions with our interactive playground</p>
+  </header>
+
+  <div class="content-container">
+    <div class="unit">
+    <div class="unit-header">
+      <h2>Unit 1: Control flow, Functions, Lists and Tuples</h2>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="unit-content">
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Data types</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/Rtmgt2Qfqr4?si=27b1sErYIF0g0sLc" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/EJlPeer8lG8?si=9zXm9nEloVebE53K" allowfullscreen></iframe>
+          <div class="options">
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Operators</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/qMlmKLxRuIU?si=EZFsZvr6Uh7fCqr-" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/pw1VmMUAgrA?si=SqbHcQP8jD2piS4n" allowfullscreen></iframe>
+          <div class="options">
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Functions</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/ITkKUckM6Hw?si=59kBfL2aaDDq9IuS" allowfullscreen></iframe>
+          <div class="options">
+           
+           
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>list/tuples</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/VKMIlMVSQCw?si=xzGtpyHXtWef_l4X" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/jZda5xVaRFA?si=y_xOmoZdYiTcxJIL" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/V7adsfjJgb8?si=W_3IFWWJP4B4qkwb" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/TDge3zG1so8?si=XCOfpOpMxvwXiAJV" allowfullscreen></iframe>
+          <div class="options">
+           
+
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Study materials</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+           <a href="https://drive.google.com/file/d/1-T93m0RNstGSDJKObJvHuHPt-Zby-W4d/view?usp=drivesdk" target="_blank"><button>PDF</button></a>
+
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Quiz</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+           <a href="pyquiz1.html"><button>Take Quiz</button></a>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+
+  <!-- Repeat for other units -->
+  <div class="unit">
+    <div class="unit-header">
+      <h2>Unit 2: Sets, dictionaries, Files and Packages</h2>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="unit-content">
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Set</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/T2kk6n7EE3E?si=A-RvNH-MyVg86BaF" allowfullscreen></iframe>
+          <div class="options">
+            
+           
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Dictionaries</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/1GbPDbHIOv4?si=_Oh2izjfy8AUULDl" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>File Handling</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/X6DPUR-P300?si=9KqHikTM21vA7N49" allowfullscreen></iframe>
+          <div class="options">
+           
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Exception Handling</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/Z09I_OHuflw?si=PTO5zWTsw4wDD2C3" allowfullscreen></iframe>
+          <div class="options">
+            <a href="https://youtu.be/S3tpgJTnxZ0?si=TMVS0PiqazFgBzpA" target="_blank"><button>Video 2</button></a>
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Study material</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+            <a href="https://drive.google.com/file/d/1-UamhTvGqsqmoCY3enn53TJNX6UYrbO3/view?usp=drivesdk" target="_blank"><button>PDF</button></a>
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Quiz</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+            <a href="pyquiz2.html"><button>Take Quiz</button></a>
+            
+          </div>
+        </div>
+      </div>
+      
+    </div>  
+    </div>
+    <div class="unit">
+    <div class="unit-header">
+      <h2>Unit 3: Introduction to Data Science</h2>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="unit-content">
+      <div class="topic">
+        <div class="topic-header">
+          <h3>facets of data</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/vVZdwBFRF7Y?si=vQELKmI5yqOvWOzy" allowfullscreen></iframe>
+          <div class="options">
+            <a href="https://youtu.be/TZ0ZITQz_jU?si=U5VFKUz7L-jp_0BX" target="_blank"><button>Video 2</button></a>
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Data science Processes</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/D8HQkCprxTE?si=nhhpLA3PfIgk7Yqo" allowfullscreen></iframe>
+          <div class="options">
+            
+           
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>EDA</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/8ZPk_mCNE8Q?si=YrkY_F7Cd2y6n-80" allowfullscreen></iframe>
+          <div class="options">
+            
+           
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Study materials</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+            <a href="https://drive.google.com/file/d/1-cb37pR9dUBHsQ6bbLFQtMp7YTRus86B/view?usp=drivesdk" target="_blank"><button>PDF</button></a>
+           
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Quiz</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+            <a href="pquiz3.html"><button>Take Quiz</button></a>
+           
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+    <div class="unit">
+    <div class="unit-header">
+      <h2>Unit 4: Introduction to Numpy and Pandas</h2>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="unit-content">
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Numpy universal functions</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/4LIAHVXnpbY?si=pKJZC9ng2B8YVaSQ" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Aggregation</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/orQuiFokFPM?si=dhn8tBbf7dWelVyO" allowfullscreen></iframe>
+          <div class="options">
+           
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Handling missing datas using pandas</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/EaGbS7eWSs0?si=Pc47YsT9LkLwOPdJ" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Pivot tables</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/FuSEEl7dr1Y?si=NdjqM23-PhyAkMGl" allowfullscreen></iframe>
+          <div class="options">
+            
+          </div>
+        </div>
+      </div>
+       <div class="topic">
+        <div class="topic-header">
+          <h3>Study materials</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+            <a href="https://drive.google.com/file/d/1-bMtHeMl1QRlDVZ2DdF5Obh1LFPaOPS_/view?usp=drivesdk" target="_blank"><button>PDF</button></a>
+          </div>
+        </div>
+      </div>
+       <div class="topic">
+        <div class="topic-header">
+          <h3>Quiz</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+            <a href="pquiz4.html"><button>Take Quiz</button></a>
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+      
+  </div>
+    <div class="unit">
+    <div class="unit-header">
+      <h2>Unit 5: Visualistion with Matplotlib</h2>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="unit-content">
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Line plot</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/0UlEvjqpjDQ?si=rOCTVO2ObleSQpg1" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Scatter plot</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/wKoEvy6j05w?si=wnCzLAcyAgO4hgCr" allowfullscreen></iframe>
+          <div class="options">
+           
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Histogram</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/xj8Y1VzKSVc?si=ezeEqbKpCW8j_InP" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Geographical Data with basemap</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/YG4wclOgYGc?si=HuxJ_GxU0vHTSjMU" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Visualisation with Seaborn</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/6TxVZxFbRmU?si=fFdl1T1V61CWR3rp" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Study materials</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+             <a href="https://drive.google.com/file/d/1-blvEkHzIGaPcrBgRTH7hQL7m4Ad3Pdb/view?usp=drivesdk" target="_blank"><button>PDF</button></a>
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Quiz</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+         
+          <div class="options">
+             <a href="pquiz5.html"><button>Take Quiz</button></a>
+            
+          </div>
+        </div>
+      </div>
+      </div>
+  </div>
+
+  <!-- AI Button -->
+  <a href="chatbot.html" class="ai-button">
+    <i class="fas fa-robot"></i> AI Assistant
+  </a>
+
+  <script>
+    // Create floating particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random size between 5px and 15px
+        const size = Math.random() * 10 + 5;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // Random position
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        
+        // Random animation duration between 10s and 20s
+        const duration = Math.random() * 10 + 10;
+        particle.style.animationDuration = `${duration}s`;
+        
+        // Random delay
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        
+        // Random color
+        const colors = ['#FF6FD8', '#3813C2', '#42e695', '#f6d365', '#fda085', '#a1c4fd'];
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+    
+    // Create confetti effect
+    function createConfetti() {
+      const colors = ['#FF6FD8', '#3813C2', '#42e695', '#f6d365', '#fda085', '#a1c4fd'];
+      
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        
+        // Random position
+        confetti.style.left = `${Math.random() * 100}%`;
+        
+        // Random size between 5px and 15px
+        const size = Math.random() * 10 + 5;
+        confetti.style.width = `${size}px`;
+        confetti.style.height = `${size}px`;
+        
+        // Random shape
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        
+        // Random color
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        // Random animation duration between 3s and 6s
+        const duration = Math.random() * 3 + 3;
+        confetti.style.animationDuration = `${duration}s`;
+        
+        // Random delay
+        confetti.style.animationDelay = `${Math.random() * 2}s`;
+        
+        document.body.appendChild(confetti);
+        
+        // Remove confetti after animation
+        setTimeout(() => {
+          confetti.remove();
+        }, duration * 1000);
+      }
+    }
+
+    // Unit and Topic collapse functionality
+    document.querySelectorAll('.unit-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const content = header.nextElementSibling;
+        const arrow = header.querySelector('.arrow');
+        content.classList.toggle('active');
+        arrow.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    });
+
+    document.querySelectorAll('.topic-header').forEach(header => {
+      header.addEventListener('click', (e) => {
+        e.stopPropagation(); // Prevent unit header from triggering
+        const content = header.nextElementSibling;
+        const arrow = header.querySelector('.arrow');
+        content.classList.toggle('active');
+        arrow.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    });
+
+    // Profile click effect
+    document.getElementById('profile').addEventListener('click', () => {
+      createConfetti();
+    });
+
+    // Initialize the page
+    window.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      
+      // Open first unit by default
+      document.querySelector('.unit-header').click();
+    });
+  </script>
+</body>
+</html>

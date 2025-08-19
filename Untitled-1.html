@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learnify</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet" />
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    html, body { height:100%; font-family: 'Fredoka One', cursive; overflow-x: hidden; }
+
+    body {
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #f6d365, #fda085, #ff9a9e, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1);
+      background-size: 3000% 3000%;
+      animation: rainbow 40s ease infinite;
+    }
+
+    @keyframes rainbow {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      padding: 8px 15px;
+      border-radius: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    .profile img {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+
+    header h1 {
+      font-size: 3em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2, #42e695, #3bb2b8, #f6d365, #fda085);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px white;
+    }
+
+    header p {
+      font-size: 1.2em;
+      color: #5D4037;
+      margin-top: 5px;
+    }
+
+    .subject-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+      padding: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .subject-card {
+      background: white;
+      border-radius: 25px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: rotateCard 6s linear infinite alternate;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    @keyframes rotateCard {
+      0% { transform: rotate(-2deg); }
+      100% { transform: rotate(2deg); }
+    }
+
+    .subject-card img {
+      width: 100px;
+      margin-bottom: 10px;
+      animation: jump 2s infinite ease-in-out;
+    }
+
+    @keyframes jump {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    .subject-card h2 {
+      font-size: 1.4em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2, #42e695, #f6d365, #fda085);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subject-card p {
+      font-size: 1em;
+      color: #5D4037;
+      margin: 10px 0 15px 0;
+    }
+
+    .subject-card button {
+      background: linear-gradient(45deg, #FF9800, #FFC107);
+      border: none;
+      color: white;
+      padding: 8px 18px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .subject-card button:hover {
+      transform: scale(1.05);
+    }
+
+    .add-course-card {
+      background: linear-gradient(45deg, #42e695, #3bb2b8);
+      color: white;
+      border-radius: 25px;
+      padding: 30px 20px;
+      text-align: center;
+      font-size: 1.4em;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .add-course-card:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    }
+
+    /* Cartoon characters */
+    .cartoon {
+      position: fixed;
+      width: 80px;
+      z-index: 1000;
+    }
+
+    .owl {
+      bottom: 50px;
+      left: 30px;
+      animation: owlBounce 4s infinite;
+    }
+
+    .bird {
+      top: 50px;
+      right: 30px;
+      animation: owlBounce 6s infinite;
+    }
+
+    .frog {
+      bottom: 100px;
+      right: 50%;
+      animation: owlBounce 5s infinite;
+    }
+
+    @keyframes owlBounce {
+      0%,100% {transform: translateY(0);}
+      50% {transform: translateY(-20px);}
+    }
+
+    .ai-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(45deg, #FF9800, #FFC107);
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 15px orange;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cartoon Characters -->
+  <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/4c/Duolingo_logo.svg/1200px-Duolingo_logo.svg.png" alt="Owl" class="cartoon owl" />
+  <img src="https://static.vecteezy.com/system/resources/previews/012/658/168/original/cute-cartoon-bird-clipart-free-png.png" alt="Bird" class="cartoon bird" />
+  <img src="https://www.freepnglogos.com/uploads/frog-png/frog-cartoon-png-transparent-images-png-only-16.png" alt="Frog" class="cartoon frog" />
+
+  <div class="top-bar">
+    <div class="profile">
+      <img src="https://th.bing.com/th/id/OIP.cPjch-8g_Y01UyCVXlFICAHaE7?w=297&h=198&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Profile" />
+      <span>👋 Hi Learner!</span>
+    </div>
+  </div>
+
+  <header>
+    <h1>🌈 Learnify 🌈</h1>
+    <p>Turn learning into a colourful game! 🎮✨</p>
+  </header>
+
+  <div class="subject-container">
+    <div class="subject-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/2942/2942931.png" alt="Physics" />
+      <h2>Physics 🔬</h2>
+      <p>Unlock universe secrets</p>
+      <button>Start</button>
+    </div>
+
+    <div class="subject-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/2942/2942922.png" alt="EG" />
+      <h2>EG ✏️</h2>
+      <p>Draw & design like an engineer</p>
+      <button>Start</button>
+    </div>
+
+    <div class="subject-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" alt="Python" />
+      <h2>Python 🐍</h2>
+      <p>Code smart solutions</p>
+      <button>Start</button>
+    </div>
+
+    <div class="subject-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/3039/3039395.png" alt="BEEE" />
+      <h2>BEEE ⚡</h2>
+      <p>Electrify your basics</p>
+      <button>Start</button>
+    </div>
+
+    <div class="subject-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/4290/4290854.png" alt="Chemistry" />
+      <h2>Chemistry ⚗️</h2>
+      <p>Mix & master molecules</p>
+      <button>Start</button>
+    </div>
+
+    <div class="subject-card">
+      <img src="https://cdn-icons-png.flaticon.com/512/919/919831.png" alt="C" />
+      <h2>C Programming 💻</h2>
+      <p>Crack the coding universe</p>
+      <button>Start</button>
+    </div>
+
+    <!-- Add Course Card -->
+    <div class="add-course-card">
+      ➕ Add New Course
+    </div>
+  </div>
+
+  <!-- AI Button -->
+  <button class="ai-button">🤖 AI Assistant</button>
+
+</body>
+</html>

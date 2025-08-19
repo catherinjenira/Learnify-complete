@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login - Learnify</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    html, body { height:100%; font-family: 'Fredoka One', 'Poppins', cursive; }
+
+    body {
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #f6d365, #fda085, #ff9a9e, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1);
+      background-size: 3000% 3000%;
+      animation: rainbow 10s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    @keyframes rainbow {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    .login-container {
+      background: rgba(255,255,255,0.95);
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255,255,255,0.5);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 2.5em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2, #42e695, #f6d365, #fda085);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e1e1e1;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      background: rgba(255,255,255,0.9);
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #42e695;
+      box-shadow: 0 0 10px rgba(66, 230, 149, 0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-bottom: 15px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #42e695, #3bb2b8);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(66, 230, 149, 0.4);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(255, 111, 216, 0.4);
+    }
+
+    .divider {
+      margin: 20px 0;
+      display: flex;
+      align-items: center;
+      color: #666;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e1e1e1;
+    }
+
+    .divider span {
+      padding: 0 15px;
+    }
+
+    .error-message {
+      background: #ff6b6b;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .success-message {
+      background: #51cf66;
+      color: white;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      display: none;
+    }
+
+    .back-link {
+      margin-top: 20px;
+    }
+
+    .back-link a {
+      color: #42e695;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link a:hover {
+      text-decoration: underline;
+    }
+
+    .toggle-form {
+      margin-top: 15px;
+      color: #666;
+    }
+
+    .toggle-form a {
+      color: #42e695;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .toggle-form a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="logo">🌈 Learnify 🌈</div>
+    
+    <!-- Login Form -->
+    <form id="loginForm" style="display: block;">
+      <h2>Welcome Back! 🎉</h2>
+      <div class="error-message" id="loginError"></div>
+      
+      <div class="form-group">
+        <label for="loginEmail">Email</label>
+        <input type="email" id="loginEmail" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" required>
+      </div>
+      
+      <button type="submit" class="btn btn-primary">Login</button>
+      
+      <div class="toggle-form">
+        Don't have an account? <a href="#" onclick="toggleForm()">Sign Up</a>
+      </div>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" style="display: none;">
+      <h2>Join Learnify! 🚀</h2>
+      <div class="error-message" id="registerError"></div>
+      <div class="success-message" id="registerSuccess"></div>
+      
+      <div class="form-group">
+        <label for="registerName">Full Name</label>
+        <input type="text" id="registerName" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="registerEmail">Email</label>
+        <input type="email" id="registerEmail" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="registerPassword">Password</label>
+        <input type="password" id="registerPassword" required>
+      </div>
+      
+      <button type="submit" class="btn btn-secondary">Sign Up</button>
+      
+      <div class="toggle-form">
+        Already have an account? <a href="#" onclick="toggleForm()">Login</a>
+      </div>
+    </form>
+
+    <div class="back-link">
+      <a href="home.html"><i class="fas fa-arrow-left"></i> Back to Home</a>
+    </div>
+  </div>
+
+  <script type="module">
+    import { loginUser, registerUser } from './firebase-integration.js';
+
+    // Toggle between login and register forms
+    window.toggleForm = function() {
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      
+      if (loginForm.style.display === 'block') {
+        loginForm.style.display = 'none';
+        registerForm.style.display = 'block';
+      } else {
+        loginForm.style.display = 'block';
+        registerForm.style.display = 'none';
+      }
+      
+      // Clear error messages
+      document.getElementById('loginError').style.display = 'none';
+      document.getElementById('registerError').style.display = 'none';
+      document.getElementById('registerSuccess').style.display = 'none';
+    };
+
+    // Handle login form submission
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const email = document.getElementById('loginEmail').value;
+      const password = document.getElementById('loginPassword').value;
+      const errorElement = document.getElementById('loginError');
+      
+      try {
+        const result = await loginUser(email, password);
+        if (result.success) {
+          // Redirect to home page
+          window.location.href = 'home.html';
+        } else {
+          errorElement.textContent = result.error;
+          errorElement.style.display = 'block';
+        }
+      } catch (error) {
+        errorElement.textContent = 'An error occurred. Please try again.';
+        errorElement.style.display = 'block';
+      }
+    });
+
+    // Handle register form submission
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('registerName').value;
+      const email = document.getElementById('registerEmail').value;
+      const password = document.getElementById('registerPassword').value;
+      const errorElement = document.getElementById('registerError');
+      const successElement = document.getElementById('registerSuccess');
+      
+      try {
+        const result = await registerUser(email, password, name);
+        if (result.success) {
+          successElement.textContent = 'Account created successfully! Redirecting...';
+          successElement.style.display = 'block';
+          errorElement.style.display = 'none';
+          
+          // Redirect to home page after a short delay
+          setTimeout(() => {
+            window.location.href = 'home.html';
+          }, 2000);
+        } else {
+          errorElement.textContent = result.error;
+          errorElement.style.display = 'block';
+          successElement.style.display = 'none';
+        }
+      } catch (error) {
+        errorElement.textContent = 'An error occurred. Please try again.';
+        errorElement.style.display = 'block';
+        successElement.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html> 

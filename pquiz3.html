@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physics Quiz | Learnify</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    html, body { height:100%; font-family: 'Fredoka One', 'Poppins', cursive; overflow-x: hidden; }
+
+    body {
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #f6d365, #fda085, #ff9a9e, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1);
+      background-size: 3000% 3000%;
+      animation: rainbow 10s ease infinite;
+      position: relative;
+      color: white;
+    }
+
+    @keyframes rainbow {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* Floating particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255,255,255,0.7);
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.9);
+      padding: 8px 15px;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .profile:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .profile img {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .profile span {
+      font-size: 0.9em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 600;
+    }
+
+    .home-btn {
+      background: linear-gradient(45deg, #FF9800, #FFC107);
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255,152,0,0.4);
+    }
+
+    .home-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(255,152,0,0.6);
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 4em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2, #42e695, #3bb2b8, #f6d365, #fda085);
+      background-clip: text;
+      -webkit-text-fill-color: rgb(244, 167, 14);
+      text-shadow: 3px 3px 10px rgb(56, 14, 244);
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      animation: titleGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      0% { text-shadow: 0 0 5px rgba(255,111,216,0.5), 0 0 10px rgba(56,19,194,0.5); }
+      100% { text-shadow: 0 0 15px rgba(255,111,216,0.8), 0 0 25px rgba(56,19,194,0.8); }
+    }
+
+    header p {
+      font-size: 1.3em;
+      color: #fff;
+      margin-top: 5px;
+      text-shadow: 1px 1px 3px rgb(255, 135, 6);
+    }
+
+
+    .content-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Topic Selector */
+    .topic-selector {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .topic-selector button {
+      background: linear-gradient(45deg, #80dfff, #3bb2b8);
+      border: none;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      margin: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(128, 223, 255, 0.4);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .topic-selector button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(128, 223, 255, 0.6);
+    }
+
+    .topic-selector button.active {
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      box-shadow: 0 4px 15px rgba(255, 111, 216, 0.4);
+    }
+
+    /* Quiz Container */
+    .quiz-container {
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      border-radius: 25px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(255,255,255,0.5);
+      display: none;
+    }
+
+    .quiz-container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .question {
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(0,0,0,0.1);
+    }
+
+    .question p {
+      font-size: 1.2em;
+      color: #333;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    .question label {
+      display: block;
+      margin: 10px 0;
+      padding: 10px 15px;
+      background: rgba(0,0,0,0.05);
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .question label:hover {
+      background: rgba(128, 223, 255, 0.2);
+    }
+
+    .question input[type="radio"],
+    .question input[type="checkbox"] {
+      margin-right: 10px;
+    }
+
+    .question input[type="text"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 15px;
+      font-size: 1em;
+      transition: border-color 0.3s;
+    }
+
+    .question input[type="text"]:focus {
+      border-color: #80dfff;
+      outline: none;
+    }
+
+    /* Submit Button */
+    .submit-btn {
+      display: block;
+      margin: 30px auto 0;
+      padding: 12px 30px;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      border: none;
+      color: white;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 1.2em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255, 111, 216, 0.4);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(255, 111, 216, 0.6);
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      backdrop-filter: blur(5px);
+    }
+
+    .modal-content {
+      position: relative;
+      margin: 5% auto;
+      width: 90%;
+      max-width: 500px;
+      background: rgba(255,255,255,0.95);
+      padding: 30px;
+      border-radius: 25px;
+      text-align: center;
+      color: #333;
+      animation: modalFadeIn 0.6s ease;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .modal-content h2 {
+      font-size: 2em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 15px;
+    }
+
+    .modal-content p {
+      font-size: 1.2em;
+      margin-bottom: 20px;
+      color: #555;
+    }
+
+    .modal-content img {
+      width: 150px;
+      height: 150px;
+      margin: 20px auto;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 5px solid #80dfff;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      display: none;
+    }
+
+    .streak-info {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(128, 223, 255, 0.2);
+      border-radius: 15px;
+      font-size: 1.1em;
+    }
+
+    .streak-count {
+      font-weight: bold;
+      color: #FF6FD8;
+      font-size: 1.3em;
+    }
+
+    .download-btn {
+      display: none;
+      margin: 20px auto 0;
+      padding: 12px 25px;
+      background: linear-gradient(45deg, #42e695, #3bb2b8);
+      border: none;
+      color: white;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(66, 230, 149, 0.4);
+    }
+
+    .download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(66, 230, 149, 0.6);
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      color: #888;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .close:hover {
+      color: #FF6FD8;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2em;
+      }
+      
+      .content-container {
+        padding: 10px;
+      }
+      
+      .topic-selector button {
+        padding: 10px 15px;
+        margin: 5px;
+        font-size: 0.9em;
+      }
+      
+      .quiz-container {
+        padding: 20px;
+      }
+      
+      .question p {
+        font-size: 1.1em;
+      }
+      
+      .submit-btn {
+        padding: 10px 20px;
+        font-size: 1em;
+      }
+      
+      .modal-content {
+        width: 95%;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="top-bar">
+    <a href="physics.html" class="home-btn">🏠 Back to Physics</a>
+    <div class="profile" id="profile">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile" />
+      <span>👋 Hi Learner!</span>
+    </div>
+  </div>
+
+  <header>
+    <h1>Physics Quiz 🔬</h1>
+    <p>Test your knowledge and earn badges!</p>
+  </header>
+
+  <div class="content-container">
+    <div class="topic-selector">
+      <button class="active" data-topic="classification_of_magnetic_materials">Classification of Magnetic Materials</button>
+      <button data-topic="domain_theory">Domain Theory</button>
+      <button data-topic="bh_curve">BH Curve</button>
+      <button data-topic="gmr_hard_disk">GMR in Hard Disks</button>
+    </div>
+
+    <div class="quiz-container">
+      <form id="quizForm"></form>
+      <button class="submit-btn" type="button" onclick="checkAnswers()">Submit Quiz</button>
+    </div>
+  </div>
+
+  <!-- Result Modal -->
+  <div id="resultModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+      <img id="badgeImage" src="" alt="Achievement Badge">
+      <div class="streak-info">
+        <p>Current streak: <span class="streak-count" id="streakCount">0</span> days</p>
+        <p id="streakMessage"></p>
+      </div>
+      <button id="downloadBadge" class="download-btn">Download Badge</button>
+    </div>
+  </div>
+
+  <!-- AI Button -->
+  <a href="chatbot.html" class="ai-button">
+    <i class="fas fa-robot"></i> AI Assistant
+  </a>
+
+  <script>
+    // Quiz Data
+    const quizzes = {
+     classification_of_magnetic_materials: [
+    {type:'mcq', q:'Which of the following is a paramagnetic material?', options:['Copper','Aluminium','Iron','Bismuth'], ans:1},
+    {type:'fill', q:'Ferromagnetic materials have ______ susceptibility.', ans:['high','large']},
+    {type:'tf', q:'Diamagnetic materials are repelled by magnetic fields.', ans:true},
+    {type:'mcq', q:'Which material is strongly attracted by magnetic fields?', options:['Diamagnetic','Paramagnetic','Ferromagnetic','None'], ans:2},
+    {type:'fill', q:'Relative permeability of diamagnetic materials is ______.', ans:['less than one','<1']}
+  ],
+
+  domain_theory: [
+    {type:'mcq', q:'Domain theory explains ______.', options:['electrical conductivity','thermal conductivity','magnetism in ferromagnets','superconductivity'], ans:2},
+    {type:'fill', q:'In domain theory, the region between domains is called ______.', ans:['domain wall','Bloch wall']},
+    {type:'tf', q:'Domains are microscopic regions with aligned magnetic moments.', ans:true},
+    {type:'mcq', q:'When an external field is applied, domains ______.', options:['shrink','disappear','grow and align','remain unchanged'], ans:2},
+    {type:'fill', q:'The scientist who proposed domain theory is ______.', ans:['Weiss']}
+  ],
+
+  bh_curve: [
+    {type:'mcq', q:'BH curve is also called ______.', options:['magnetisation curve','hysteresis loop','saturation curve','coercivity curve'], ans:1},
+    {type:'fill', q:'The ability to retain magnetisation is called ______.', ans:['retentivity','remanence']},
+    {type:'tf', q:'Coercivity is the field required to reduce flux density to zero.', ans:true},
+    {type:'mcq', q:'Area of BH loop indicates ______.', options:['magnetisation','energy loss','coercivity','retentivity'], ans:1},
+    {type:'fill', q:'Material with large hysteresis loop area is suitable for ______.', ans:['permanent magnets','hard magnetic materials']}
+  ],
+
+  gmr_hard_disk: [
+    {type:'mcq', q:'GMR effect stands for ______.', options:['Giant Magnetic Resistance','Giant Magneto Resistance','General Magnetic Resistance','General Magneto Response'], ans:1},
+    {type:'fill', q:'GMR effect is used in ______ of hard disks.', ans:['read heads','read head']},
+    {type:'tf', q:'GMR effect allows detection of tiny magnetic fields on hard disk surface.', ans:true},
+    {type:'mcq', q:'GMR read heads are made of layers of ______.', options:['semiconductors','superconductors','ferromagnetic and non-magnetic materials','diamagnetic materials'], ans:2},
+    {type:'fill', q:'The discovery of GMR effect led to development of ______ hard disks.', ans:['high density','high-density']}
+  ] 
+    };
+
+    // DOM Elements
+    const formEl = document.getElementById('quizForm');
+    const modal = document.getElementById('resultModal');
+    const titleEl = document.getElementById('resultTitle');
+    const textEl = document.getElementById('resultText');
+    const badgeEl = document.getElementById('badgeImage');
+    const streakCountEl = document.getElementById('streakCount');
+    const streakMessageEl = document.getElementById('streakMessage');
+    const downloadBtn = document.getElementById('downloadBadge');
+
+    // User Data (in a real app, this would come from a backend)
+    let userData = {
+      completedQuizzes: [],
+      streak: 0,
+      lastCompletionDate: null
+    };
+
+    // Load user data from localStorage
+    function loadUserData() {
+      const savedData = localStorage.getItem('learnifyUserData');
+      if (savedData) {
+        userData = JSON.parse(savedData);
+        updateStreakDisplay();
+      }
+    }
+
+    // Save user data to localStorage
+    function saveUserData() {
+      localStorage.setItem('learnifyUserData', JSON.stringify(userData));
+    }
+
+    // Update streak display
+    function updateStreakDisplay() {
+      streakCountEl.textContent = userData.streak;
+      
+      if (userData.streak === 0) {
+        streakMessageEl.textContent = "Start a streak by completing quizzes!";
+      } else if (userData.streak < 3) {
+        streakMessageEl.textContent = "Keep going to build your streak!";
+      } else if (userData.streak < 7) {
+        streakMessageEl.textContent = "Great streak! Don't break it!";
+      } else {
+        streakMessageEl.textContent = "Amazing streak! You're on fire!";
+      }
+    }
+
+    // Check if user completed a quiz today
+    function hasCompletedQuizToday(topic) {
+      const today = new Date().toDateString();
+      return userData.completedQuizzes.some(quiz => 
+        quiz.topic === topic && new Date(quiz.date).toDateString() === today
+      );
+    }
+
+    // Update streak when quiz is completed
+    function updateStreak() {
+      const today = new Date();
+      const yesterday = new Date(today);
+      yesterday.setDate(yesterday.getDate() - 1);
+      
+      if (!userData.lastCompletionDate) {
+        // First quiz ever
+        userData.streak = 1;
+      } else {
+        const lastDate = new Date(userData.lastCompletionDate);
+        
+        if (lastDate.toDateString() === today.toDateString()) {
+          // Already completed today - no change
+          return;
+        } else if (lastDate.toDateString() === yesterday.toDateString()) {
+          // Completed yesterday - increment streak
+          userData.streak++;
+        } else {
+          // Broken streak - reset to 1
+          userData.streak = 1;
+        }
+      }
+      
+      userData.lastCompletionDate = today.toISOString();
+      saveUserData();
+      updateStreakDisplay();
+    }
+
+    // Build quiz form
+    function buildQuiz(topic) {
+      if (hasCompletedQuizToday(topic)) {
+        alert("You've already completed this quiz today. Try another topic or come back tomorrow!");
+        return;
+      }
+      
+      const qa = quizzes[topic];
+      formEl.innerHTML = '';
+      
+      qa.forEach((item, i) => {
+        const div = document.createElement('div');
+        div.className = 'question';
+        let html = `<p><strong>Q${i+1}:</strong> ${item.q}</p>`;
+        
+        if (item.type === 'mcq') {
+          item.options.forEach((opt, idx) => {
+            html += `
+              <label>
+                <input type="radio" name="q${i}" value="${idx}">
+                ${opt}
+              </label>
+            `;
+          });
+        } else if (item.type === 'fill') {
+          html += `<input type="text" name="q${i}" placeholder="Your answer...">`;
+        } else if (item.type === 'tf') {
+          html += `
+            <label><input type="radio" name="q${i}" value="true"> True</label>
+            <label><input type="radio" name="q${i}" value="false"> False</label>
+          `;
+        }
+        
+        div.innerHTML = html;
+        formEl.appendChild(div);
+      });
+      
+      document.querySelector('.quiz-container').style.display = 'block';
+    }
+
+    // Check answers and show results
+    function checkAnswers() {
+      const activeTopic = document.querySelector('.topic-selector button.active')?.dataset.topic;
+      if (!activeTopic) return;
+      
+      const qa = quizzes[activeTopic];
+      let score = 0;
+      
+      qa.forEach((item, i) => {
+        const input = formEl.querySelector(`[name="q${i}"]`);
+        
+        if (item.type === 'mcq' || item.type === 'tf') {
+          const val = formEl.querySelector(`input[name="q${i}"]:checked`)?.value;
+          if (val !== undefined) {
+            if (item.type === 'mcq' && parseInt(val) === item.ans) score++;
+            if (item.type === 'tf' && ((val === 'true') === item.ans)) score++;
+          }
+        } else if (item.type === 'fill') {
+          const val = input.value.trim().toLowerCase();
+          if (item.ans.some(ans => val === ans.toLowerCase())) score++;
+        }
+      });
+
+      // Record quiz completion
+      const today = new Date().toISOString();
+      userData.completedQuizzes.push({
+        topic: activeTopic,
+        date: today,
+        score: score,
+        total: qa.length
+      });
+      
+      updateStreak();
+      saveUserData();
+      showResults(score, qa.length, activeTopic);
+    }
+
+    // Show results in modal
+    function showResults(score, total, topic) {
+      const percentage = Math.round((score / total) * 100);
+      
+      if (percentage === 100) {
+        titleEl.textContent = "🎉 Perfect Score! 🎉";
+        textEl.textContent = `You got all ${total} questions correct!`;
+        badgeEl.src = getBadgeImage(topic);
+        badgeEl.style.display = 'block';
+        downloadBtn.style.display = 'inline-block';
+      } else if (percentage >= 80) {
+        titleEl.textContent = "👏 Great Job!";
+        textEl.textContent = `You scored ${score}/${total} (${percentage}%)`;
+        badgeEl.style.display = 'none';
+        downloadBtn.style.display = 'none';
+      } else if (percentage >= 60) {
+        titleEl.textContent = "👍 Good Effort!";
+        textEl.textContent = `You scored ${score}/${total} (${percentage}%)`;
+        badgeEl.style.display = 'none';
+        downloadBtn.style.display = 'none';
+      } else {
+        titleEl.textContent = "💪 Keep Practicing!";
+        textEl.textContent = `You scored ${score}/${total} (${percentage}%)`;
+        badgeEl.style.display = 'none';
+        downloadBtn.style.display = 'none';
+      }
+      
+      updateStreakDisplay();
+      modal.style.display = 'block';
+    }
+
+    // Get badge image based on topic
+    function getBadgeImage(topic) {
+      const badges = {
+        conductivity: 'https://cdn-icons-png.flaticon.com/512/2933/2933245.png',
+        density: 'https://cdn-icons-png.flaticon.com/512/2936/2936886.png',
+        mass: 'https://cdn-icons-png.flaticon.com/512/1822/1822899.png'
+      };
+      return badges[topic] || 'https://cdn-icons-png.flaticon.com/512/3132/3132693.png';
+    }
+
+    // Close modal
+    function closeModal() {
+      modal.style.display = 'none';
+    }
+
+    // Download badge
+    downloadBtn.addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.href = badgeEl.src;
+      link.download = `physics_${document.querySelector('.topic-selector button.active').dataset.topic}_badge.png`;
+      link.click();
+    });
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      // Create floating particles
+      const particlesContainer = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        particle.style.width = `${Math.random() * 10 + 5}px`;
+        particle.style.height = particle.style.width;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        const colors = ['#FF6FD8', '#3813C2', '#42e695', '#f6d365', '#fda085', '#a1c4fd'];
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        particlesContainer.appendChild(particle);
+      }
+      
+      // Load user data
+      loadUserData();
+      
+      // Set up topic buttons
+      document.querySelectorAll('.topic-selector button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.topic-selector button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          buildQuiz(btn.dataset.topic);
+        });
+      });
+      
+      // Profile click effect
+      document.getElementById('profile').addEventListener('click', () => {
+        // In a real app, this would navigate to profile page
+        alert("Profile page would show your quiz history and streaks!");
+      });
+    });
+  </script>
+</body>
+</html>

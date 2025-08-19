@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Python | Study Universe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body, html { font-family: 'Roboto', sans-serif; color: white; height: 100%; }
+
+    body {
+      background: url('https://c.tenor.com/NPDPuvHhLm4AAAAC/stars-galaxy.gif') no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    .home-btn, .profile-btn {
+      background: #ff80bf;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    h1 {
+      text-align: center;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5em;
+      background: linear-gradient(45deg, #ff80bf, #80dfff, #80ffbf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 20px 0;
+    }
+
+    .unit {
+      background: rgba(255,255,255,0.1);
+      border-radius: 15px;
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 1000px;
+      backdrop-filter: blur(10px);
+    }
+
+    .unit-header, .topic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .unit h2, .topic h3 {
+      font-size: 1.5em;
+      color: #ff80bf;
+    }
+
+    .topic h3 {
+      font-size: 1.3em;
+      margin: 10px 0;
+    }
+
+    .arrow {
+      font-size: 1.5em;
+      transition: transform 0.3s ease;
+    }
+
+    .unit-content, .topic-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .unit-content.active, .topic-content.active {
+      max-height: 5000px;
+    }
+
+    iframe {
+      width: 100%;
+      height: 315px;
+      border: none;
+      margin: 10px 0;
+      border-radius: 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .options button {
+      margin: 10px 0;
+      background: #80dfff;
+      border: none;
+      color: black;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      width: fit-content;
+    }
+
+    .options button:hover {
+      background: #4dc3ff;
+    }
+
+    .chatbot-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 50px;
+      background: #ff80bf;
+      border: none;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 0 10px #ff80bf;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="home.html" class="home-btn">🏠 Home</a>
+    <a href="profile.html" class="profile-btn">👤 Profile</a>
+  </header>
+
+  <h1>EG Units</h1>
+
+  <!-- UNIT TEMPLATE -->
+  <div class="unit">
+    <div class="unit-header">
+      <h2>Unit 1: Plane Curve and Free Hand Sketching</h2>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="unit-content">
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Conic Sections</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/Rtmgt2Qfqr4?si=27b1sErYIF0g0sLc" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/EJlPeer8lG8?si=9zXm9nEloVebE53K" allowfullscreen></iframe>
+          <div class="options">
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Involute</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/qMlmKLxRuIU?si=EZFsZvr6Uh7fCqr-" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/pw1VmMUAgrA?si=SqbHcQP8jD2piS4n" allowfullscreen></iframe>
+          <div class="options">
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Cycloid</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/ITkKUckM6Hw?si=59kBfL2aaDDq9IuS" allowfullscreen></iframe>
+          <div class="options">
+           
+           
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Free Hand sketching</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/VKMIlMVSQCw?si=xzGtpyHXtWef_l4X" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/jZda5xVaRFA?si=y_xOmoZdYiTcxJIL" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/V7adsfjJgb8?si=W_3IFWWJP4B4qkwb" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/TDge3zG1so8?si=XCOfpOpMxvwXiAJV" allowfullscreen></iframe>
+          <div class="options">
+           
+
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Study materials</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+           <a href="https://drive.google.com/file/d/1-T93m0RNstGSDJKObJvHuHPt-Zby-W4d/view?usp=drivesdk" target="_blank"><button>PDF</button></a>
+
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Quiz</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+           <a href="pyquiz1.html"><button>Take Quiz</button></a>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+  </div>
+
+  <!-- Repeat for other units -->
+  <div class="unit">
+    <div class="unit-header">
+      <h2>Unit 2: Projection of line and plane</h2>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="unit-content">
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Point</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/T2kk6n7EE3E?si=A-RvNH-MyVg86BaF" allowfullscreen></iframe>
+          <div class="options">
+            
+           
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Line</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/1GbPDbHIOv4?si=_Oh2izjfy8AUULDl" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Plane</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/X6DPUR-P300?si=9KqHikTM21vA7N49" allowfullscreen></iframe>
+          <div class="options">
+           
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Exception Handling</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/Z09I_OHuflw?si=PTO5zWTsw4wDD2C3" allowfullscreen></iframe>
+          <div class="options">
+            <a href="https://youtu.be/S3tpgJTnxZ0?si=TMVS0PiqazFgBzpA" target="_blank"><button>Video 2</button></a>
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Study material</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+            <a href="https://drive.google.com/file/d/1-UamhTvGqsqmoCY3enn53TJNX6UYrbO3/view?usp=drivesdk" target="_blank"><button>PDF</button></a>
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Quiz</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+            <a href="pyquiz2.html"><button>Take Quiz</button></a>
+            
+          </div>
+        </div>
+      </div>
+      
+    </div>  
+    </div>
+    <div class="unit">
+    <div class="unit-header">
+      <h2>Unit 3: Projection of solids</h2>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="unit-content">
+      <div class="topic">
+        <div class="topic-header">
+          <h3>facets of data</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/vVZdwBFRF7Y?si=vQELKmI5yqOvWOzy" allowfullscreen></iframe>
+          <div class="options">
+            <a href="https://youtu.be/TZ0ZITQz_jU?si=U5VFKUz7L-jp_0BX" target="_blank"><button>Video 2</button></a>
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Data science Processes</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/D8HQkCprxTE?si=nhhpLA3PfIgk7Yqo" allowfullscreen></iframe>
+          <div class="options">
+            
+           
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>EDA</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/8ZPk_mCNE8Q?si=YrkY_F7Cd2y6n-80" allowfullscreen></iframe>
+          <div class="options">
+            
+           
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Study materials</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+            <a href="https://drive.google.com/file/d/1-cb37pR9dUBHsQ6bbLFQtMp7YTRus86B/view?usp=drivesdk" target="_blank"><button>PDF</button></a>
+           
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Quiz</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+            <a href="pquiz3.html"><button>Take Quiz</button></a>
+           
+          </div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+    <div class="unit">
+    <div class="unit-header">
+      <h2>Unit 4: Sections of solids and development of surfaces</h2>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="unit-content">
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Numpy universal functions</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/4LIAHVXnpbY?si=pKJZC9ng2B8YVaSQ" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Aggregation</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/orQuiFokFPM?si=dhn8tBbf7dWelVyO" allowfullscreen></iframe>
+          <div class="options">
+           
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Handling missing datas using pandas</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/EaGbS7eWSs0?si=Pc47YsT9LkLwOPdJ" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Pivot tables</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/FuSEEl7dr1Y?si=NdjqM23-PhyAkMGl" allowfullscreen></iframe>
+          <div class="options">
+            
+          </div>
+        </div>
+      </div>
+       <div class="topic">
+        <div class="topic-header">
+          <h3>Study materials</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+            <a href="https://drive.google.com/file/d/1-bMtHeMl1QRlDVZ2DdF5Obh1LFPaOPS_/view?usp=drivesdk" target="_blank"><button>PDF</button></a>
+          </div>
+        </div>
+      </div>
+       <div class="topic">
+        <div class="topic-header">
+          <h3>Quiz</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+            <a href="pquiz4.html"><button>Take Quiz</button></a>
+          </div>
+        </div>
+      </div>
+      
+      
+    </div>
+      
+  </div>
+    <div class="unit">
+    <div class="unit-header">
+      <h2>Unit 5: Isometric Projection and perspective projection</h2>
+      <span class="arrow">&#9660;</span>
+    </div>
+    <div class="unit-content">
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Line plot</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/0UlEvjqpjDQ?si=rOCTVO2ObleSQpg1" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Scatter plot</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/wKoEvy6j05w?si=wnCzLAcyAgO4hgCr" allowfullscreen></iframe>
+          <div class="options">
+           
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Histogram</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/xj8Y1VzKSVc?si=ezeEqbKpCW8j_InP" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Geographical Data with basemap</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/YG4wclOgYGc?si=HuxJ_GxU0vHTSjMU" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Visualisation with Seaborn</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          <iframe src="https://www.youtube.com/embed/6TxVZxFbRmU?si=fFdl1T1V61CWR3rp" allowfullscreen></iframe>
+          <div class="options">
+            
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Study materials</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+          
+          <div class="options">
+             <a href="https://drive.google.com/file/d/1-blvEkHzIGaPcrBgRTH7hQL7m4Ad3Pdb/view?usp=drivesdk" target="_blank"><button>PDF</button></a>
+            
+          </div>
+        </div>
+      </div>
+      <div class="topic">
+        <div class="topic-header">
+          <h3>Quiz</h3>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="topic-content">
+         
+          <div class="options">
+             <a href="pquiz5.html"><button>Take Quiz</button></a>
+            
+          </div>
+        </div>
+      </div>
+      </div>
+     </div> 
+    
+
+  <!-- Continue similarly for Unit 3, Unit 4, Unit 5 -->
+
+  <!-- CHATBOT BUTTON -->
+  <a href="chatbot.html" class="chatbot-btn">🤖 Chatbot</a>
+
+  <script>
+    // Unit collapse
+    document.querySelectorAll('.unit-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const content = header.nextElementSibling;
+        const arrow = header.querySelector('.arrow');
+        content.classList.toggle('active');
+        arrow.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    });
+
+    // Topic collapse
+    document.querySelectorAll('.topic-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const content = header.nextElementSibling;
+        const arrow = header.querySelector('.arrow');
+        content.classList.toggle('active');
+        arrow.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chemistry | Learnify</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    html, body { height:100%; font-family: 'Fredoka One', 'Poppins', cursive; overflow-x: hidden; }
+
+    body {
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #f6d365, #fda085, #ff9a9e, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1);
+      background-size: 3000% 3000%;
+      animation: rainbow 10s ease infinite;
+      position: relative;
+    }
+
+    @keyframes rainbow {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* Floating particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255,255,255,0.7);
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.9);
+      padding: 8px 15px;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .profile:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .profile img {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .profile span {
+      font-size: 0.9em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 600;
+    }
+
+    .home-btn {
+      background: linear-gradient(45deg, #FF9800, #FFC107);
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255,152,0,0.4);
+    }
+
+    .home-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(255,152,0,0.6);
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 4em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2, #42e695, #3bb2b8, #f6d365, #fda085);
+      background-clip: text;
+      -webkit-text-fill-color: rgb(244, 167, 14);
+      text-shadow: 3px 3px 10px rgb(56, 14, 244);
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      animation: titleGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      0% { text-shadow: 0 0 5px rgba(255,111,216,0.5), 0 0 10px rgba(56,19,194,0.5); }
+      100% { text-shadow: 0 0 15px rgba(255,111,216,0.8), 0 0 25px rgba(56,19,194,0.8); }
+    }
+
+    header p {
+      font-size: 1.3em;
+      color: #fff;
+      margin-top: 5px;
+      text-shadow: 1px 1px 3px rgb(255, 135, 6);
+    }
+
+    .content-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    /* Unit and Topic Styling */
+    .unit {
+      background: rgba(255,255,255,0.95);
+      border-radius: 25px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .unit:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .unit-header, .topic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 15px;
+    }
+
+    .unit h2, .topic h3 {
+      font-size: 1.6em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+
+    .topic h3 {
+      font-size: 1.3em;
+    }
+
+    .arrow {
+      font-size: 1.5em;
+      color: #3813C2;
+      transition: transform 0.3s ease;
+    }
+
+    .unit-content, .topic-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .unit-content.active, .topic-content.active {
+      max-height: 5000px;
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 15px 0;
+    }
+
+    .options a {
+      text-decoration: none;
+    }
+
+    .options button {
+      margin: 0;
+      background: linear-gradient(45deg, #42e695, #3bb2b8);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(66, 230, 149, 0.4);
+      border: 2px solid rgba(255,255,255,0.3);
+    }
+
+    .options button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(66, 230, 149, 0.6);
+    }
+
+    /* AI Button */
+    .ai-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(45deg, #FF9800, #FFC107);
+      border: none;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(255,152,0,0.5);
+      animation: float 3s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1em;
+      z-index: 100;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255,255,255,0.3);
+      text-decoration: none;
+    }
+
+    .ai-button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(255,152,0,0.7);
+    }
+
+    .ai-button i {
+      font-size: 1.3em;
+    }
+
+    @keyframes float {
+      0%,100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+
+    /* Confetti effect */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: #f00;
+      opacity: 0;
+      z-index: 1000;
+      animation: confettiFall 5s linear forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2em;
+      }
+      
+      .content-container {
+        padding: 10px;
+      }
+      
+      .unit {
+        padding: 15px;
+      }
+      
+      .unit h2 {
+        font-size: 1.3em;
+      }
+      
+      .topic h3 {
+        font-size: 1.1em;
+      }
+      
+      .options button {
+        padding: 8px 15px;
+        font-size: 0.9em;
+      }
+      
+      .ai-button {
+        padding: 12px 20px;
+        font-size: 1em;
+        right: 20px;
+        bottom: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="top-bar">
+    <a href="home.html" class="home-btn">🏠 Home</a>
+    <div class="profile" id="profile">
+      <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Profile" />
+      <span>👋 Hi Chemist!</span>
+    </div>
+  </div>
+
+  <header>
+    <h1>Chemistry ⚗️</h1>
+    <p>Explore the fascinating world of molecules and reactions</p>
+  </header>
+
+  <div class="content-container" id="units-container">
+    <!-- Content will be generated by JavaScript -->
+  </div>
+
+  <!-- AI Button -->
+  <a href="chatbot.html" class="ai-button">
+    <i class="fas fa-robot"></i> AI Assistant
+  </a>
+
+  <script>
+    // Create floating particles
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 30;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        
+        // Random size between 5px and 15px
+        const size = Math.random() * 10 + 5;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        
+        // Random position
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        
+        // Random animation duration between 10s and 20s
+        const duration = Math.random() * 10 + 10;
+        particle.style.animationDuration = `${duration}s`;
+        
+        // Random delay
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        
+        // Random color
+        const colors = ['#FF6FD8', '#3813C2', '#42e695', '#f6d365', '#fda085', '#a1c4fd'];
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+    
+    // Create confetti effect
+    function createConfetti() {
+      const colors = ['#FF6FD8', '#3813C2', '#42e695', '#f6d365', '#fda085', '#a1c4fd'];
+      
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement('div');
+        confetti.classList.add('confetti');
+        
+        // Random position
+        confetti.style.left = `${Math.random() * 100}%`;
+        
+        // Random size between 5px and 15px
+        const size = Math.random() * 10 + 5;
+        confetti.style.width = `${size}px`;
+        confetti.style.height = `${size}px`;
+        
+        // Random shape
+        confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+        
+        // Random color
+        confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        
+        // Random animation duration between 3s and 6s
+        const duration = Math.random() * 3 + 3;
+        confetti.style.animationDuration = `${duration}s`;
+        
+        // Random delay
+        confetti.style.animationDelay = `${Math.random() * 2}s`;
+        
+        document.body.appendChild(confetti);
+        
+        // Remove confetti after animation
+        setTimeout(() => {
+          confetti.remove();
+        }, duration * 1000);
+      }
+    }
+
+    /* ------------------ FULL CHEMISTRY DATA ------------------ */
+    const rawData = [
+      {
+        unit: "Unit 1: Water Technology",
+        topics: [
+          {
+            title: "Boiler Troubles",
+            videos: [
+              "https://youtu.be/y6a6Jm3MwpY",
+              "https://youtu.be/vOSSQdg38W0",
+              "https://youtu.be/vOSSQdg38W0",
+              "https://youtu.be/cHfyHalwZLc",
+              "https://youtu.be/oY55lzZD2sY"
+            ],
+            material: "https://example.com/boiler.pdf",
+            quiz: "quiz.html"
+          },
+          {
+            title: "Water Treatment",
+            videos: ["https://youtu.be/gu_9kV2zlP4"],
+            material: "https://example.com/watertreatment.pdf",
+            quiz: "quiz.html"
+          },
+          {
+            title: "Breaking Point Chlorination",
+            videos: ["https://youtu.be/1OGuDtKBl3U"],
+            material: "https://example.com/chlorination.pdf",
+            quiz: "quiz.html"
+          }
+        ]
+      },
+      {
+        unit: "Unit 2: Nano Materials",
+        topics: [
+          {
+            title: "Synthesis of Nanomaterials",
+            videos: [
+              "https://youtu.be/DsFvzmBBQBQ",
+              "https://youtu.be/oD9o1cOFqAI",
+              "https://youtu.be/IhKYsIvsKsg",
+              "https://youtu.be/QhAyWxZ93Ys",
+              "https://youtu.be/U7ymHVl-X-g"
+            ],
+            material: "https://example.com/nano-synthesis.pdf",
+            quiz: "quiz.html"
+          },
+          {
+            title: "Application of Nanomaterials",
+            videos: ["https://youtu.be/DPYpPEXlwlQ"],
+            material: "https://example.com/nano-application.pdf",
+            quiz: "quiz.html"
+          }
+        ]
+      },
+      {
+        unit: "Unit 3: Phase Rule & Composites",
+        topics: [
+          {
+            title: "One Component System",
+            videos: ["https://youtu.be/U2KBXpaVG6c"],
+            material: "https://example.com/onecomponent.pdf",
+            quiz: "quiz.html"
+          },
+          {
+            title: "Two Component System",
+            videos: ["https://youtu.be/Kaehf2C15Lk"],
+            material: "https://example.com/twocomponent.pdf",
+            quiz: "quiz.html"
+          },
+          {
+            title: "Zn Mg System",
+            videos: ["https://youtu.be/fFgdEgCAwGI"],
+            material: "https://example.com/znmg.pdf",
+            quiz: "quiz.html"
+          },
+          {
+            title: "Application & Properties of Composites",
+            videos: ["https://youtu.be/YeVffvKJkDA"],
+            material: "https://example.com/composites.pdf",
+            quiz: "quiz.html"
+          }
+        ]
+      },
+      {
+        unit: "Unit 4: Fuels & Combustion",
+        topics: [
+          {
+            title: "Analysis of Coal",
+            videos: ["https://youtu.be/BKBpIupGJ_Q","https://youtu.be/0K4aKIZC84w"],
+            material: "https://example.com/coal.pdf",
+            quiz: "quiz.html"
+          },
+          {
+            title: "Otto Hoffmann Method",
+            videos: ["https://youtu.be/VqM1YFMek4Y"],
+            material: "https://example.com/otto.pdf",
+            quiz: "quiz.html"
+          },
+          {
+            title: "Bergius Process",
+            videos: ["https://youtu.be/atEUyGLiuhk"],
+            material: "https://example.com/bergius.pdf",
+            quiz: "quiz.html"
+          },
+          {
+            title: "Orsat Method",
+            videos: ["https://youtu.be/bJDHO33VhmM"],
+            material: "https://example.com/orsat.pdf",
+            quiz: "quiz.html"
+          }
+        ]
+      },
+      {
+        unit: "Unit 5: Energy Sources & Batteries",
+        topics: [
+          {
+            title: "Light Water Reactor",
+            videos: ["https://youtu.be/XCnAKH8N_gU"],
+            material: "https://example.com/lwr.pdf",
+            quiz: "quiz.html"
+          },
+          {
+            title: "Breeder Reactor",
+            videos: ["https://youtu.be/z5F7kynYlbo"],
+            material: "https://example.com/breeder.pdf",
+            quiz: "quiz.html"
+          },
+          {
+            title: "Batteries",
+            videos: ["https://youtu.be/lIeFPBjHBYQ","https://youtu.be/xql8Flpe7Js"],
+            material: "https://example.com/batteries.pdf",
+            quiz: "quiz.html"
+          }
+        ]
+      }
+    ];
+
+    /* ---------- convert topic‑level data to unit‑level material/quiz ------------ */
+    const data = rawData.map(u => ({
+      unit: u.unit,
+      topics: u.topics,
+      material: u.topics[0]?.material || "",
+      quiz: u.topics[0]?.quiz || ""
+    }));
+
+    const container = document.getElementById("units-container");
+
+    data.forEach(unit => {
+      const unitDiv = document.createElement("div");
+      unitDiv.className = "unit";
+
+      unitDiv.innerHTML = `
+        <div class="unit-header">
+          <h2>${unit.unit}</h2>
+          <span class="arrow">&#9660;</span>
+        </div>
+        <div class="unit-content">
+
+          ${unit.topics.map(t => `
+            <div class="topic">
+              <div class="topic-header">
+                <h3>${t.title}</h3>
+                <span class="arrow">&#9660;</span>
+              </div>
+              <div class="topic-content">
+                <div class="options">
+                  ${t.videos.map((v,i)=>`<a href="${v}" target="_blank"><button>Video ${i+1}</button></a>`).join('')}
+                </div>
+              </div>
+            </div>
+          `).join('')}
+
+          <div class="topic">
+            <div class="topic-header">
+              <h3>Study Material</h3>
+              <span class="arrow">&#9660;</span>
+            </div>
+            <div class="topic-content">
+              <div class="options">
+                <a href="${unit.material}" target="_blank"><button>PDF</button></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="topic">
+            <div class="topic-header">
+              <h3>Quiz</h3>
+              <span class="arrow">&#9660;</span>
+            </div>
+            <div class="topic-content">
+              <div class="options">
+                <a href="${unit.quiz}"><button>Take Quiz</button></a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      `;
+      container.appendChild(unitDiv);
+    });
+
+    // Unit and Topic collapse functionality
+    document.addEventListener("click", e => {
+      const uHead = e.target.closest(".unit-header");
+      const tHead = e.target.closest(".topic-header");
+      
+      if (uHead && !tHead) {
+        const content = uHead.nextElementSibling;
+        const arrow = uHead.querySelector(".arrow");
+        content.classList.toggle("active");
+        arrow.style.transform = content.classList.contains("active") ? "rotate(180deg)" : "rotate(0deg)";
+      } else if (tHead) {
+        e.stopPropagation(); // Prevent unit header from triggering
+        const content = tHead.nextElementSibling;
+        const arrow = tHead.querySelector(".arrow");
+        content.classList.toggle("active");
+        arrow.style.transform = content.classList.contains("active") ? "rotate(180deg)" : "rotate(0deg)";
+      }
+    });
+
+    // Profile click effect
+    document.getElementById('profile').addEventListener('click', () => {
+      createConfetti();
+    });
+
+    // Initialize the page
+    window.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      
+      // Open first unit by default
+      document.querySelector('.unit-header').click();
+    });
+  </script>
+</body>
+</html>

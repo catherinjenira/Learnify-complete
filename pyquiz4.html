@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Quiz | Study Universe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Comic+Neue:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Comic Neue', cursive, sans-serif;
+      background: url('https://c.tenor.com/NPDPuvHhLm4AAAAC/stars-galaxy.gif') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+      margin: 0;
+      padding: 20px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .nav-btn {
+      background: #ff80bf;
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff80bf;
+    }
+
+    .nav-btn:hover {
+      background: #ff4da6;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.5em;
+      background: linear-gradient(45deg, #ff80bf, #80dfff, #80ffbf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 20px 0;
+    }
+
+    .topic-selector {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .topic-selector button {
+      background: #80dfff;
+      border: none;
+      color: black;
+      padding: 12px 25px;
+      border-radius: 25px;
+      font-weight: bold;
+      margin: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .topic-selector button:hover {
+      background: #4dc3ff;
+      transform: scale(1.05);
+    }
+
+    .topic-selector button.active {
+      background: #ff80bf;
+      color: white;
+    }
+
+    .quiz-container {
+      max-width: 900px;
+      margin: auto;
+      background: rgba(0,0,0,0.6);
+      padding: 20px;
+      border-radius: 20px;
+      display: none;
+    }
+
+    .question {
+      margin-bottom: 20px;
+    }
+
+    .question p {
+      font-size: 1.1em;
+      margin-bottom: 10px;
+    }
+
+    .submit-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 10px 30px;
+      background: #ff80bf;
+      border: none;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 1.2em;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: #ff4da6;
+    }
+
+    /* Modal Styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.9);
+    }
+
+    .modal-content {
+      position: relative;
+      margin: 5% auto;
+      width: 90%;
+      max-width: 500px;
+      background: #fff0f6;
+      padding: 30px;
+      border-radius: 20px;
+      text-align: center;
+      color: #333;
+      animation: bounceIn 0.6s ease;
+    }
+
+    .modal-content h2 {
+      margin-bottom: 10px;
+      color: #ff4da6;
+      font-size: 2em;
+    }
+
+    .modal-content p {
+      font-size: 1.2em;
+    }
+
+    .modal-content img {
+      width: 150px;
+      margin-top: 20px;
+      border-radius: 20px;
+    }
+
+    .download-btn {
+      display: none;
+      margin-top: 20px;
+      background: #80dfff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .download-btn:hover {
+      background: #4dc3ff;
+    }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      color: #333;
+      font-size: 30px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      60% { transform: scale(1.2); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="python.html" class="nav-btn">🔙 Study Materials</a>
+    <a href="profile.html" class="nav-btn">👤 Profile</a>
+  </header>
+
+  <h1>Python Unit 1 Quiz</h1>
+
+  <div class="topic-selector">
+    <button data-topic="numpy_universal_functions">Numpy Universal Functions</button>
+    <button data-topic="aggregation">Aggregation</button>
+    <button data-topic="handling_missing_data">Handling Missing Data</button>
+    <button data-topic="pivot_tables">Pivot Tables</button>
+  </div>
+
+  <div class="quiz-container">
+    <form id="quizForm"></form>
+    <button class="submit-btn" type="button" onclick="checkAnswers()">Submit</button>
+  </div>
+
+  <!-- Modal -->
+  <div id="resultModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <h2 id="resultTitle"></h2>
+      <p id="resultText"></p>
+      <img id="badgeImage" src="" style="display:none;">
+      <button id="downloadBadge" class="download-btn">Download Badge</button>
+      <p id="extraMessage" style="margin-top:20px; font-size:1.2em;"></p>
+    </div>
+  </div>
+
+<script>
+const quizzes = {
+  numpy_universal_functions: [
+    {type:'mcq', q:'Which of the following is a NumPy universal function?', options:['sum()','mean()','sqrt()','append()'], ans:2},
+    {type:'fill', q:'The NumPy function to calculate exponential is ______.', ans:['exp()']},
+    {type:'tf', q:'Universal functions in NumPy operate element-wise.', ans:true},
+    {type:'mcq', q:'Which function computes trigonometric sine for an array?', options:['sin()','sine()','trig()','tan()'], ans:0},
+    {type:'fill', q:'The function to calculate natural logarithm in NumPy is ______.', ans:['log()']}
+  ],
+
+  aggregation: [
+    {type:'mcq', q:'Which function is used to find maximum value in NumPy?', options:['max()','maximum()','maximums()','maxval()'], ans:0},
+    {type:'fill', q:'The pandas function to find mean is ______.', ans:['mean()']},
+    {type:'tf', q:'Aggregation functions reduce an array to a single value or summary.', ans:true},
+    {type:'mcq', q:'Which function is used to find standard deviation?', options:['std()','stdev()','dev()','sd()'], ans:0},
+    {type:'fill', q:'The function to find minimum value is ______.', ans:['min()']}
+  ],
+
+  handling_missing_data: [
+    {type:'mcq', q:'Which function is used to check missing values in pandas?', options:['isna()','isnull()','both','none'], ans:2},
+    {type:'fill', q:'The function to fill missing values is ______.', ans:['fillna()']},
+    {type:'tf', q:'dropna() removes missing values from a DataFrame.', ans:true},
+    {type:'mcq', q:'Which method replaces missing values with forward fill?', options:['fillna(method="bfill")','fillna(method="ffill")','replace()','interpolate()'], ans:1},
+    {type:'fill', q:'Missing values are represented as ______ in pandas.', ans:['NaN']}
+  ],
+
+  pivot_tables: [
+    {type:'mcq', q:'Which function creates pivot tables in pandas?', options:['pivot()','pivot_table()','table()','groupby()'], ans:1},
+    {type:'fill', q:'The default aggregation function in pivot_table is ______.', ans:['mean']},
+    {type:'tf', q:'Pivot tables can summarise data based on multiple indexes.', ans:true},
+    {type:'mcq', q:'Which parameter defines rows in pivot_table?', options:['columns','index','values','aggfunc'], ans:1},
+    {type:'fill', q:'The parameter to define aggregation function in pivot_table is ______.', ans:['aggfunc']}
+  ]
+};
+
+
+const formEl = document.getElementById('quizForm');
+const modal = document.getElementById('resultModal');
+const titleEl = document.getElementById('resultTitle');
+const textEl = document.getElementById('resultText');
+const badgeEl = document.getElementById('badgeImage');
+const downloadBtn = document.getElementById('downloadBadge');
+const extraEl = document.getElementById('extraMessage');
+
+let currentTopic = null;
+
+document.querySelectorAll('.topic-selector button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.topic-selector button').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTopic = btn.dataset.topic;
+    buildQuiz(currentTopic);
+  });
+});
+
+function buildQuiz(topic){
+  const qa = quizzes[topic];
+  formEl.innerHTML = '';
+  qa.forEach((item,i)=>{
+    const div = document.createElement('div');
+    div.className = 'question';
+    let html = `<p><strong>Q${i+1}:</strong> ${item.q}</p>`;
+    if(item.type==='mcq'){
+      item.options.forEach((opt,idx)=>{
+        html += `<label><input type="radio" name="q${i}" value="${idx}"> ${opt}</label><br>`;
+      });
+    }else if(item.type==='fill'){
+      html += `<input type="text" name="q${i}">`;
+    }else if(item.type==='tf'){
+      html += `<label><input type="radio" name="q${i}" value="true"> True</label> `;
+      html += `<label><input type="radio" name="q${i}" value="false"> False</label>`;
+    }
+    div.innerHTML = html;
+    formEl.appendChild(div);
+  });
+  document.querySelector('.quiz-container').style.display = 'block';
+}
+
+
+ 
+
+ function checkAnswers(){
+  const qa = quizzes[currentTopic];
+  let score = 0;
+  qa.forEach((item,i)=>{
+    const input = formEl.querySelector(`[name="q${i}"]`);
+    if(item.type==='mcq'||item.type==='tf'){
+      const val = formEl.querySelector(`input[name="q${i}"]:checked`)?.value;
+      if(val!==undefined){
+        if(item.type==='mcq' && parseInt(val)===item.ans) score++;
+        if(item.type==='tf' && ((val==='true')===item.ans)) score++;
+      }
+    }else if(item.type==='fill'){
+      const val = input.value.trim().toLowerCase();
+      if(item.ans.includes(val)) score++;
+    }
+  });
+
+  if(score === qa.length){
+    titleEl.innerHTML = "🎉 Congrats! 🎉";
+    textEl.innerHTML = `You scored ${score}/${qa.length}! Perfect Score 🏆`;
+    badgeEl.src = 'https://m.media-amazon.com/images/I/41rPLLyjDmL._UF1000,1000_QL80_.jpg'; // badge image URL
+    badgeEl.style.display = 'block';
+    extraEl.innerHTML = "You're a Python superstar! 🌟 Keep it up!";
+  } else if (score >= Math.ceil(qa.length * 0.7)) {
+    titleEl.innerHTML = "👏 Great Job!";
+    textEl.innerHTML = `You scored ${score}/${qa.length} 😊`;
+    badgeEl.style.display = 'none';
+    downloadBtn.style.display = 'none';
+    extraEl.innerHTML = "Almost there! Review and try for a perfect score!";
+  } else {
+    titleEl.innerHTML = "💡 Keep Practicing!";
+    textEl.innerHTML = `You scored ${score}/${qa.length} 🙃`;
+    badgeEl.style.display = 'none';
+    downloadBtn.style.display = 'none';
+    extraEl.innerHTML = "Don't give up! Practice makes perfect!";
+  }
+
+  modal.style.display = 'block';
+}
+
+
+function closeModal(){
+  modal.style.display = 'none';
+}
+
+downloadBtn.addEventListener('click',()=>{
+  const link = document.createElement('a');
+  link.href = badgeEl.src;
+  link.download = 'chemistry_badge.png';
+  link.click();
+});
+</script>
+</body>
+</html>

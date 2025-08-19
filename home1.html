@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Study Universe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body, html { height:100%; font-family: 'Roboto', sans-serif; overflow-x: hidden; }
+
+    /* BACKGROUND GIF */
+    body {
+      background: url('https://c.tenor.com/NPDPuvHhLm4AAAAC/stars-galaxy.gif') no-repeat center center fixed;
+      background-size: cover;
+      color: white;
+    }
+
+    /* OVERLAY FOR READABILITY */
+    body::before {
+      content:"";
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    /* TOP PROFILE */
+    .top-bar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 20px 40px;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.2);
+      padding: 8px 15px;
+      border-radius: 30px;
+      cursor: pointer;
+    }
+
+    .profile img {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    header h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 3em;
+      background: linear-gradient(45deg, #ff80bf, #80dfff, #80ffbf);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2em;
+      opacity: 0.9;
+    }
+
+    /* SUBJECT CARDS GRID */
+    .subject-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .subject-card {
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      color: white;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 0 20px white;
+    }
+
+    .subject-card img {
+      width: 100px; /* Increased size */
+      margin-bottom: 15px;
+      filter: drop-shadow(0 0 5px white);
+    }
+
+    .subject-card h2 {
+      font-size: 1.4em;
+      margin-bottom: 10px;
+    }
+
+    .subject-card p {
+      font-size: 1em;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    .subject-card button {
+      background: white;
+      border: none;
+      color: black;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .subject-card button:hover {
+      transform: scale(1.05);
+    }
+
+    /* DIFFERENT COLOURS FOR CARDS */
+    .physics { background: rgba(128, 223, 255, 0.8); }
+    .chemistry { background: rgba(255, 128, 191, 0.8); }
+    .EG { background: rgba(128, 255, 191, 0.8); }
+    .C { background: rgb(252, 167, 49); }
+    .python { background: rgba(147, 43, 238, 0.8); }
+    .BEEE { background: rgba(233, 63, 80, 0.8); }
+    /* FOOTER NAV BUTTONS */
+    .footer-nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .footer-nav button {
+      background: #ff80bf; /* Solid bright pink for visibility */
+      border: none;
+      color: white;
+      padding: 10px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 10px #ff80bf;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .footer-nav button:hover {
+      transform: scale(1.05);
+      background: #ff4da6; /* Darker pink on hover */
+    }
+
+    /* AI BUTTON BOTTOM RIGHT */
+    .ai-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(45deg, #ff80bf, #80dfff);
+      border: none;
+      color: white;
+      padding: 15px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 0 15px #ff80bf;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="profile">
+      <img src="https://th.bing.com/th/id/OIP.cPjch-8g_Y01UyCVXlFICAHaE7?w=297&h=198&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Profile" />
+      <span>Welcome back!</span>
+    </div>
+  </div>
+
+  <header>
+    <h1>Study Universe</h1>
+    <p>Explore the cosmos of knowledge 🚀</p>
+  </header>
+
+  <!-- SUBJECT CARDS -->
+  <div class="subject-container">
+    <div class="subject-card physics">
+      <img src="https://th.bing.com/th/id/OIP.4Ehp_WFCkdfHCT85SXKngwHaE8?w=189&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="Physics" />
+      <h2>Physics</h2>
+      <p>Discover the laws that govern our universe</p>
+      <a href="physics.html"><button>Start Learning</button></a>
+    </div>
+
+    <div class="subject-card EG">
+      <img src="https://th.bing.com/th/id/OIP.gWLnnmiz9ZyFhin-sJJDdwHaFJ?w=250&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="EG" />
+      <h2>EG</h2>
+      <p>Explore the shape of building blocks </p>
+      <a href="eg.html"><button>Start Learning</button></a>
+    </div>
+     <div class="subject-card python">
+      <img src="https://th.bing.com/th/id/OIP.3aNzu9YAxWERBi_IkPZcqgHaEK?w=299&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Python" />
+      <h2>Python</h2>
+      <p>Explore the Language of the computer</p>
+      <a href="python.html"><button>Start Learning</button></a>
+    </div>
+     <div class="subject-card BEEE">
+      <img src="https://th.bing.com/th/id/OIP.9s6R1QRtE_GaMrLGMS68kQHaE7?w=241&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="BEEE" />
+      <h2>BEEE</h2>
+      <p>Explore the laws used in circuits</p>
+      <a href="beee.html"><button>Start Learning</button></a>
+    </div>
+     <div class="subject-card chemistry">
+      <img src="https://th.bing.com/th/id/OIP.P46EAN1E-3hNm7kWhamA-wHaE8?w=301&h=200&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3" alt="Chemistry" />
+      <h2>Chemistry</h2>
+      <p>Explore the building blocks of matter</p>
+      <a href="chemistry.html"><button>Start Learning</button></a>
+    </div>
+
+    <div class="subject-card C">
+      <img src="https://th.bing.com/th/id/OIP.8Z7P4d5n5w8yuHg5P8q0HgHaEZ?w=265&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7" alt="C" />
+      <h2>C Programming</h2>
+      <p>Master the language of the universe</p>
+      <a href="c.html"><button>Start Learning</button></a>
+    </div>
+  </div>
+
+  <!-- FOOTER NAV BUTTONS -->
+  <div class="footer-nav">
+    <button>Practice Tests</button>
+    <button>Study Materials</button>
+    <button>Achievements</button>
+  </div>
+
+  <!-- AI BUTTON -->
+  <button class="ai-button">AI Assistant</button>
+
+</body>
+</html>

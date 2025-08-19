@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GPA Calculator | Learnify</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    html, body { height:100%; font-family: 'Fredoka One', 'Poppins', cursive; overflow-x: hidden; }
+
+    body {
+      background: linear-gradient(270deg, #ff9a9e, #fad0c4, #f6d365, #fda085, #ff9a9e, #a1c4fd, #c2e9fb, #d4fc79, #96e6a1);
+      background-size: 3000% 3000%;
+      animation: rainbow 10s ease infinite;
+      position: relative;
+    }
+
+    @keyframes rainbow {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* Floating particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      background: rgba(255,255,255,0.7);
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 40px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.9);
+      padding: 8px 15px;
+      border-radius: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .profile:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+
+    .profile img {
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .profile span {
+      font-size: 0.9em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-weight: 600;
+    }
+
+    .home-btn {
+      background: linear-gradient(45deg, #FF9800, #FFC107);
+      border: none;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(255,152,0,0.4);
+    }
+
+    .home-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(255,152,0,0.6);
+    }
+
+    header {
+      text-align: center;
+      padding: 30px 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    header h1 {
+      font-size: 3em;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2, #42e695, #3bb2b8, #f6d365, #fda085);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 3px 3px 10px rgba(0,0,0,0.1);
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+      animation: titleGlow 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes titleGlow {
+      0% { text-shadow: 0 0 5px rgba(255,111,216,0.5), 0 0 10px rgba(56,19,194,0.5); }
+      100% { text-shadow: 0 0 15px rgba(255,111,216,0.8), 0 0 25px rgba(56,19,194,0.8); }
+    }
+
+    header p {
+      font-size: 1.3em;
+      color: #fff;
+      margin-top: 5px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .calculator-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 30px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .calculator-tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      background: rgba(255,255,255,0.7);
+      border: none;
+      color: #3813C2;
+      padding: 12px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 111, 216, 0.4);
+    }
+
+    .tab-btn:hover:not(.active) {
+      background: rgba(255,255,255,0.9);
+    }
+
+    .calculator-card {
+      background: rgba(255,255,255,0.95);
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      backdrop-filter: blur(5px);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+
+    .calculator-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+      color: #3813C2;
+    }
+
+    .input-group input, 
+    .input-group select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #ddd;
+      border-radius: 15px;
+      font-size: 1em;
+      transition: border-color 0.3s;
+    }
+
+    .input-group input:focus, 
+    .input-group select:focus {
+      border-color: #80dfff;
+      outline: none;
+    }
+
+    .course-row {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 15px;
+      align-items: center;
+    }
+
+    .course-row input, 
+    .course-row select {
+      flex: 1;
+      padding: 10px 12px;
+      border: 2px solid #ddd;
+      border-radius: 12px;
+    }
+
+    .add-course-btn, 
+    .calculate-btn {
+      background: linear-gradient(45deg, #42e695, #3bb2b8);
+      border: none;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(66, 230, 149, 0.4);
+      margin-top: 10px;
+    }
+
+    .add-course-btn:hover, 
+    .calculate-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(66, 230, 149, 0.6);
+    }
+
+    .remove-course-btn {
+      background: linear-gradient(45deg, #ff3b3b, #ff7676);
+      border: none;
+      color: white;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .remove-course-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .result-container {
+      margin-top: 30px;
+      text-align: center;
+      padding: 20px;
+      background: rgba(128, 223, 255, 0.2);
+      border-radius: 20px;
+      display: none;
+    }
+
+    .result-value {
+      font-size: 3em;
+      font-weight: bold;
+      background: linear-gradient(45deg, #FF6FD8, #3813C2);
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 10px 0;
+    }
+
+    .result-label {
+      font-size: 1.2em;
+      color: #3813C2;
+      font-weight: bold;
+    }
+
+    /* AI Button */
+    .ai-button {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: linear-gradient(45deg, #FF9800, #FFC107);
+      border: none;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 5px 20px rgba(255,152,0,0.5);
+      animation: float 3s ease-in-out infinite;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1em;
+      z-index: 100;
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255,255,255,0.3);
+      text-decoration: none;
+    }
+
+    .ai-button:hover {
+      transform: translateY(-5px) scale(1.05);
+      box-shadow: 0 8px 25px rgba(255,152,0,0.7);
+    }
+
+    .ai-button i {
+      font-size: 1.3em;
+    }
+
+    @keyframes float {
+      0%,100% {transform: translateY(0);}
+      50% {transform: translateY(-10px);}
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2em;
+      }
+      
+      .calculator-container {
+        padding: 20px;
+      }
+      
+      .course-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+      
+      .course-row input, 
+      .course-row select {
+        width: 100%;
+      }
+      
+      .remove-course-btn {
+        width: 100%;
+        border-radius: 30px;
+        height: auto;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating particles -->
+  <div class="particles" id="particles"></div>
+
+  <div class="top-bar">
+    <a href="home.html" class="home-btn">🏠 Home</a>
+    <div class="profile" id="profile">
+      <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Profile" />
+      <span>👋 Hi Learner!</span>
+    </div>
+  </div>
+
+  <header>
+    <h1>GPA Calculator</h1>
+    <p>Calculate your SGPA and CGPA with ease</p>
+  </header>
+
+  <div class="calculator-container">
+    <div class="calculator-tabs">
+      <button class="tab-btn active" id="sgpaTab">SGPA Calculator</button>
+      <button class="tab-btn" id="cgpaTab">CGPA Calculator</button>
+    </div>
+
+    <!-- SGPA Calculator -->
+    <div class="calculator-card" id="sgpaCalculator">
+      <div class="input-group">
+        <label>Semester</label>
+        <select id="semesterSelect">
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+          <option value="3">Semester 3</option>
+          <option value="4">Semester 4</option>
+          <option value="5">Semester 5</option>
+          <option value="6">Semester 6</option>
+          <option value="7">Semester 7</option>
+          <option value="8">Semester 8</option>
+        </select>
+      </div>
+
+      <h3>Courses</h3>
+      <div id="courseContainer">
+        <!-- Course rows will be added here dynamically -->
+        <div class="course-row">
+          <input type="text" placeholder="Course Name" class="course-name">
+          <select class="course-grade">
+            <option value="10">O (10)</option>
+            <option value="9">A+ (9)</option>
+            <option value="8">A (8)</option>
+            <option value="7">B+ (7)</option>
+            <option value="6">B (6)</option>
+            <option value="5">C (5)</option>
+            <option value="0">U (0)</option>
+          </select>
+          <input type="number" placeholder="Credits" class="course-credits" min="1" max="10" value="4">
+          <button class="remove-course-btn">×</button>
+        </div>
+      </div>
+
+      <button class="add-course-btn" id="addCourseBtn">+ Add Course</button>
+      <button class="calculate-btn" id="calculateSgpaBtn">Calculate SGPA</button>
+
+      <div class="result-container" id="sgpaResult">
+        <p class="result-label">Your SGPA is:</p>
+        <p class="result-value" id="sgpaValue">0.00</p>
+      </div>
+    </div>
+
+    <!-- CGPA Calculator -->
+    <div class="calculator-card" id="cgpaCalculator" style="display: none;">
+      <div id="sgpaInputs">
+        <!-- SGPA inputs will be added here dynamically -->
+        <div class="input-group">
+          <label>Semester 1 SGPA</label>
+          <input type="number" step="0.01" min="0" max="10" placeholder="Enter SGPA" class="sgpa-input">
+        </div>
+      </div>
+
+      <button class="add-course-btn" id="addSemesterBtn">+ Add Semester</button>
+      <button class="calculate-btn" id="calculateCgpaBtn">Calculate CGPA</button>
+
+      <div class="result-container" id="cgpaResult">
+        <p class="result-label">Your CGPA is:</p>
+        <p class="result-value" id="cgpaValue">0.00</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Button -->
+  <button class="ai-button">
+    <i class="fas fa-robot"></i> GPA Help
+  </button>
+
+  <script>
+    
+    // Update the checkForCgpaUpdate function
+function checkForCgpaUpdate() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const newCgpa = urlParams.get('cgpa');
+  
+  if (newCgpa) {
+    userData.currentCgpa = parseFloat(newCgpa);
+    saveUserData();
+    updateCgpaProgress();
+    
+    // Remove the parameter from URL without reloading
+    window.history.replaceState({}, document.title, window.location.pathname);
+  } else {
+    // Check localStorage if no URL parameter
+    const savedCgpa = localStorage.getItem('currentCgpa');
+    if (savedCgpa) {
+      userData.currentCgpa = parseFloat(savedCgpa);
+      saveUserData();
+      updateCgpaProgress();
+    }
+  }
+}// DOM Elements
+    const sgpaTab = document.getElementById('sgpaTab');
+    const cgpaTab = document.getElementById('cgpaTab');
+    const sgpaCalculator = document.getElementById('sgpaCalculator');
+    const cgpaCalculator = document.getElementById('cgpaCalculator');
+    const courseContainer = document.getElementById('courseContainer');
+    const addCourseBtn = document.getElementById('addCourseBtn');
+    const calculateSgpaBtn = document.getElementById('calculateSgpaBtn');
+    const sgpaResult = document.getElementById('sgpaResult');
+    const sgpaValue = document.getElementById('sgpaValue');
+    const sgpaInputs = document.getElementById('sgpaInputs');
+    const addSemesterBtn = document.getElementById('addSemesterBtn');
+    const calculateCgpaBtn = document.getElementById('calculateCgpaBtn');
+    const cgpaResult = document.getElementById('cgpaResult');
+    const cgpaValue = document.getElementById('cgpaValue');
+
+    // Tab switching
+    sgpaTab.addEventListener('click', () => {
+      sgpaTab.classList.add('active');
+      cgpaTab.classList.remove('active');
+      sgpaCalculator.style.display = 'block';
+      cgpaCalculator.style.display = 'none';
+    });
+
+    cgpaTab.addEventListener('click', () => {
+      cgpaTab.classList.add('active');
+      sgpaTab.classList.remove('active');
+      cgpaCalculator.style.display = 'block';
+      sgpaCalculator.style.display = 'none';
+    });
+
+    // Add course row
+    addCourseBtn.addEventListener('click', () => {
+      const courseRow = document.createElement('div');
+      courseRow.className = 'course-row';
+      courseRow.innerHTML = `
+        <input type="text" placeholder="Course Name" class="course-name">
+        <select class="course-grade">
+          <option value="10">S (10)</option>
+          <option value="9">A (9)</option>
+          <option value="8">B (8)</option>
+          <option value="7">C (7)</option>
+          <option value="6">D (6)</option>
+          <option value="5">E (5)</option>
+          <option value="0">F (0)</option>
+        </select>
+        <input type="number" placeholder="Credits" class="course-credits" min="1" max="10" value="4">
+        <button class="remove-course-btn">×</button>
+      `;
+      courseContainer.appendChild(courseRow);
+      
+      // Add event listener to remove button
+      courseRow.querySelector('.remove-course-btn').addEventListener('click', () => {
+        courseContainer.removeChild(courseRow);
+      });
+    });
+
+    // Calculate SGPA
+    <!-- In the script section -->
+
+  calculateCgpaBtn.addEventListener('click', () => {
+    const sgpaInputs = document.querySelectorAll('.sgpa-input');
+    let totalSgpa = 0;
+    let validCount = 0;
+    
+    sgpaInputs.forEach(input => {
+      const sgpa = parseFloat(input.value);
+      if (!isNaN(sgpa) && sgpa >= 0 && sgpa <= 10) {
+        totalSgpa += sgpa;
+        validCount++;
+      }
+    });
+    
+    if (validCount === 0) {
+      alert('Please enter at least one valid SGPA');
+      return;
+    }
+    
+    const cgpa = totalSgpa / validCount;
+    cgpaValue.textContent = cgpa.toFixed(2);
+    cgpaResult.style.display = 'block';
+    
+    // Save CGPA to localStorage and redirect to profile with parameter
+    localStorage.setItem('currentCgpa', cgpa.toFixed(2));
+    window.location.href = `profile.html?cgpa=${cgpa.toFixed(2)}`;
+  });
+
+
+    // Add semester input
+    addSemesterBtn.addEventListener('click', () => {
+      const semesterCount = document.querySelectorAll('.sgpa-input').length + 1;
+      
+      const inputGroup = document.createElement('div');
+      inputGroup.className = 'input-group';
+      inputGroup.innerHTML = `
+        <label>Semester ${semesterCount} SGPA</label>
+        <input type="number" step="0.01" min="0" max="10" placeholder="Enter SGPA" class="sgpa-input">
+      `;
+      sgpaInputs.appendChild(inputGroup);
+    });
+
+    // Calculate CGPA
+    calculateCgpaBtn.addEventListener('click', () => {
+      const sgpaInputs = document.querySelectorAll('.sgpa-input');
+      let totalSgpa = 0;
+      let validCount = 0;
+      
+      sgpaInputs.forEach(input => {
+        const sgpa = parseFloat(input.value);
+        if (!isNaN(sgpa) && sgpa >= 0 && sgpa <= 10) {
+          totalSgpa += sgpa;
+          validCount++;
+        }
+      });
+      
+      if (validCount === 0) {
+        alert('Please enter at least one valid SGPA');
+        return;
+      }
+      
+      const cgpa = totalSgpa / validCount;
+      cgpaValue.textContent = cgpa.toFixed(2);
+      cgpaResult.style.display = 'block';
+    });
+
+    // Load saved SGPAs for CGPA calculation
+    function loadSavedSGPAs() {
+      for (let i = 1; i <= 8; i++) {
+        const savedSGPA = localStorage.getItem(`semester_${i}_sgpa`);
+        if (savedSGPA) {
+          // Add input if it doesn't exist
+          if (i > document.querySelectorAll('.sgpa-input').length) {
+            addSemesterBtn.click();
+          }
+          // Set the value
+          const inputs = document.querySelectorAll('.sgpa-input');
+          inputs[i-1].value = savedSGPA;
+        }
+      }
+    }
+
+    // Initialize the page
+    window.addEventListener('DOMContentLoaded', () => {
+      // Create floating particles
+      const particlesContainer = document.getElementById('particles');
+      for (let i = 0; i < 30; i++) {
+        const particle = document.createElement('div');
+        particle.classList.add('particle');
+        particle.style.width = `${Math.random() * 10 + 5}px`;
+        particle.style.height = particle.style.width;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.top = `${Math.random() * 100}%`;
+        particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        const colors = ['#FF6FD8', '#3813C2', '#42e695', '#f6d365', '#fda085', '#a1c4fd'];
+        particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        particlesContainer.appendChild(particle);
+      }
+      
+      // Load any saved SGPAs
+      loadSavedSGPAs();
+      
+      // Add event listener to remove buttons for initial course row
+      document.querySelector('.remove-course-btn').addEventListener('click', (e) => {
+        if (document.querySelectorAll('.course-row').length > 1) {
+          e.target.closest('.course-row').remove();
+        } else {
+          alert("You need at least one course to calculate SGPA");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

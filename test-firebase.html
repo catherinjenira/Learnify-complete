@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Firebase Test</title>
+</head>
+<body>
+    <h1>Firebase Integration Test</h1>
+    <div id="status">Testing Firebase connection...</div>
+    <div id="userInfo"></div>
+    
+    <script type="module">
+        import { initFirebase, getCurrentUser } from './firebase-integration.js';
+        
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                initFirebase();
+                
+                setTimeout(() => {
+                    const user = getCurrentUser();
+                    const statusDiv = document.getElementById('status');
+                    const userInfoDiv = document.getElementById('userInfo');
+                    
+                    if (user) {
+                        statusDiv.innerHTML = '✅ Firebase connected! User logged in.';
+                        userInfoDiv.innerHTML = `<p>Email: ${user.email}</p>`;
+                    } else {
+                        statusDiv.innerHTML = '✅ Firebase connected! No user logged in.';
+                        userInfoDiv.innerHTML = '<p><a href="login.html">Login here</a></p>';
+                    }
+                }, 2000);
+                
+            } catch (error) {
+                document.getElementById('status').innerHTML = `❌ Error: ${error.message}`;
+            }
+        });
+    </script>
+</body>
+</html> 
